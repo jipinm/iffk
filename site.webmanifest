@@ -1,0 +1,10 @@
+{
+  "name": "31st IFFK 2026 · Festival App",
+  "short_name": "IFFK 2026",
+  "description": "31st International Film Festival of Kerala (11–18 Dec, Thiruvananthapuram) screening schedule, venues, programme sections, and watchlist.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#F7F5F0",
+  "lang": "en"
+}
