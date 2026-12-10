@@ -1,0 +1,2420 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" id="metaTheme" content="#F7F5F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>31st IFFK 2026 · Festival App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   LIGHT THEME (DEFAULT - WARM EDITORIAL FESTIVAL PALETTE)
+   ========================================================= */
+:root, [data-theme="light"] {
+  --bg: #F7F5F0;
+  --bg-accent: radial-gradient(circle at 12% 0%, rgba(217, 119, 6, 0.08), transparent 42%),
+               radial-gradient(circle at 88% 8%, rgba(180, 83, 9, 0.06), transparent 38%);
+  --surface: #FFFFFF;
+  --surface-2: #F1EFEA;
+  --surface-glass: rgba(247, 245, 240, 0.88);
+  --border: rgba(15, 23, 42, 0.08);
+  --border-hover: rgba(180, 83, 9, 0.35);
+  --gold: #B45309;
+  --gold-bright: #D97706;
+  --gold-soft: rgba(180, 83, 9, 0.11);
+  --gold-glow: rgba(217, 119, 6, 0.22);
+  --crimson: #E11D48;
+  --text: #0F172A;
+  --text-sec: #334155;
+  --text-mut: #64748B;
+  --chip-active-bg: linear-gradient(135deg, #B45309, #D97706);
+  --chip-active-fg: #FFFFFF;
+  --card-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --card-shadow-hover: 0 18px 36px -8px rgba(180, 83, 9, 0.16), 0 6px 14px -4px rgba(15, 23, 42, 0.06);
+  --modal-backdrop: rgba(15, 23, 42, 0.48);
+  --ml-bg: #FAF8F5;
+}
+
+/* =========================================================
+   DARK THEME (CINEMA HALL MODE)
+   ========================================================= */
+[data-theme="dark"] {
+  --bg: #090A0F;
+  --bg-accent: radial-gradient(circle at 15% 0%, rgba(229, 169, 60, 0.07), transparent 45%);
+  --surface: #13151F;
+  --surface-2: #1C1F2E;
+  --surface-glass: rgba(19, 21, 31, 0.86);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(229, 169, 60, 0.42);
+  --gold: #E5A93C;
+  --gold-bright: #F59E0B;
+  --gold-soft: rgba(229, 169, 60, 0.16);
+  --gold-glow: rgba(229, 169, 60, 0.28);
+  --crimson: #FB7185;
+  --text: #F8FAFC;
+  --text-sec: #CBD5E1;
+  --text-mut: #94A3B8;
+  --chip-active-bg: linear-gradient(135deg, #E5A93C, #D97706);
+  --chip-active-fg: #090A0F;
+  --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --card-shadow-hover: 0 16px 34px rgba(0, 0, 0, 0.6);
+  --modal-backdrop: rgba(5, 6, 10, 0.78);
+  --ml-bg: rgba(255, 255, 255, 0.03);
+}
+
+:root {
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --font-main: 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ml: 'Noto Sans Malayalam', sans-serif;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: var(--bg-accent);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* App Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--surface-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #B45309, #F59E0B);
+  display: grid;
+  place-items: center;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 15px;
+  box-shadow: 0 6px 18px rgba(180, 83, 9, 0.28);
+  letter-spacing: -0.02em;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.brand-text span {
+  display: block;
+  font-size: 0.73rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Theme Switcher Pill */
+.theme-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  transition: transform 0.25s var(--ease-bounce), border-color 0.25s, background 0.25s;
+}
+
+.theme-switch:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.theme-switch:active { transform: scale(0.93); }
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  transition: transform 0.25s var(--ease-bounce), border-color 0.2s, background 0.2s;
+}
+
+.icon-btn:hover { border-color: var(--gold); }
+.icon-btn:active { transform: scale(0.92); }
+
+/* Search Row + Right Filter Button */
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 11px;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+}
+
+.search-box input {
+  width: 100%;
+  height: 44px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0 38px 0 40px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.35s;
+}
+
+.search-box input::placeholder { color: var(--text-mut); }
+
+.search-box input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px var(--gold-soft);
+}
+
+.search-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  pointer-events: none;
+}
+
+#clr {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 1.05rem;
+  display: none;
+  place-items: center;
+  cursor: pointer;
+}
+
+.filter-trigger-btn {
+  position: relative;
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+  transition: all 0.25s var(--ease-spring);
+}
+
+.filter-trigger-btn:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.filter-trigger-btn:active {
+  transform: scale(0.95);
+}
+
+.filter-trigger-btn.has-filters {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.filter-badge {
+  background: var(--gold);
+  color: var(--chip-active-fg);
+  font-size: 0.68rem;
+  font-weight: 800;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  display: none;
+  place-items: center;
+}
+
+.filter-trigger-btn.has-filters .filter-badge {
+  display: grid;
+}
+
+/* Horizontal Day Scroller */
+.scroll-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0 4px;
+}
+.scroll-row::-webkit-scrollbar { display: none; }
+
+.day-chip {
+  flex: 0 0 auto;
+  padding: 7px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-mut);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 72px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  transition: all 0.28s var(--ease-spring);
+}
+
+.day-chip:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+.day-chip b { font-size: 0.85rem; color: var(--text); transition: color 0.2s; }
+.day-chip span { font-size: 0.68rem; opacity: 0.82; }
+
+.day-chip[aria-pressed="true"] {
+  background: var(--chip-active-bg);
+  border-color: transparent;
+  color: var(--chip-active-fg);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -4px var(--gold-glow);
+}
+.day-chip[aria-pressed="true"] b { color: var(--chip-active-fg); }
+.day-chip[aria-pressed="true"] span { opacity: 0.92; }
+
+/* Active Filter Tags Bar (Appears below header when filters are applied) */
+.active-tags {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 12px 16px 0;
+  align-items: center;
+}
+
+.active-tags:empty {
+  display: none;
+}
+
+.tag-badge {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--gold);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 99px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.reset-btn {
+  background: rgba(225, 29, 72, 0.1);
+  color: var(--crimson);
+  border: 1px solid rgba(225, 29, 72, 0.25);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.reset-btn:hover {
+  background: rgba(225, 29, 72, 0.18);
+}
+
+/* Main Content */
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 8px 16px 24px;
+}
+
+.meta-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0 14px;
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--text-mut);
+}
+
+.section-heading {
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  margin: 22px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* =========================================================
+   SUPER UI FILM CARDS & ANIMATIONS
+   ========================================================= */
+.film-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 680px) {
+  .film-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+}
+@media (min-width: 1024px) {
+  .film-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+}
+
+@keyframes cardFloatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.film-card {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  transition: transform 0.32s var(--ease-spring),
+              border-color 0.28s ease,
+              box-shadow 0.32s var(--ease-spring),
+              background-color 0.35s ease;
+  animation: cardFloatIn 0.45s var(--ease-spring) both;
+}
+
+.film-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.35), transparent 55%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.film-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-4px) scale(1.008);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.film-card:hover::before {
+  opacity: 1;
+}
+
+.film-card:active {
+  transform: scale(0.982);
+}
+
+/* Poster / Artwork Thumbnail with Shimmer Hover */
+.poster-thumb {
+  flex: 0 0 82px;
+  height: 114px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+  transition: transform 0.38s var(--ease-spring);
+}
+
+.film-card:hover .poster-thumb {
+  transform: scale(1.04) rotate(-0.8deg);
+}
+
+.poster-thumb::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.film-card:hover .poster-thumb::after {
+  left: 150%;
+}
+
+.poster-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.poster-code {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(6px);
+  color: #FCD34D;
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+}
+
+.poster-year {
+  position: relative;
+  z-index: 2;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.85);
+}
+
+.card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 26px;
+}
+
+.time-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.time-pill {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--gold);
+  background: var(--gold-soft);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.venue-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-mut);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.film-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 6px 0 4px;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s;
+}
+
+.film-card:hover .film-title {
+  color: var(--gold);
+}
+
+.film-meta {
+  font-size: 0.76rem;
+  color: var(--text-mut);
+  line-height: 1.4;
+}
+
+.film-meta strong {
+  color: var(--text-sec);
+  font-weight: 700;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.32); }
+  100% { transform: scale(1); }
+}
+
+.fav-mini {
+  position: absolute;
+  right: 11px;
+  bottom: 11px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-mut);
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  z-index: 4;
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-bounce), color 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.fav-mini:hover {
+  transform: scale(1.12);
+  border-color: var(--crimson);
+}
+
+.fav-mini.saved {
+  color: var(--crimson);
+  border-color: rgba(225, 29, 72, 0.35);
+  background: rgba(225, 29, 72, 0.12);
+  animation: heartPop 0.35s var(--ease-bounce);
+}
+
+/* Bottom Navigation Bar */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: var(--surface-glass);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.nav-item {
+  background: none;
+  border: 0;
+  color: var(--text-mut);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  padding: 5px 16px;
+  border-radius: 14px;
+  transition: color 0.2s, background 0.2s, transform 0.2s var(--ease-bounce);
+}
+
+.nav-item svg { width: 22px; height: 22px; }
+.nav-item.active {
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+.nav-item:active { transform: scale(0.94); }
+
+/* =========================================================
+   MODALS / BOTTOM SHEETS (FILM DETAILS & FILTER POPUP)
+   ========================================================= */
+dialog {
+  width: min(560px, 100vw);
+  max-width: 100vw;
+  max-height: 90vh;
+  margin: auto auto 0;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 26px 26px 0 0;
+  padding: 0;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 -16px 48px rgba(15, 23, 42, 0.25);
+  animation: sheetUp 0.34s var(--ease-spring);
+}
+
+@media (min-width: 680px) {
+  dialog {
+    margin: auto;
+    border-radius: 26px;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@keyframes sheetUp {
+  from { transform: translateY(100%); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+dialog::backdrop {
+  background: var(--modal-backdrop);
+  backdrop-filter: blur(8px);
+}
+
+/* Filter Popup Specific Styles */
+.filter-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-modal-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.filter-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 1.2rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.filter-modal-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  max-height: 65vh;
+}
+
+.filter-group {
+  margin-bottom: 18px;
+}
+
+.filter-group label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.modal-select {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.modal-select:focus {
+  border-color: var(--gold);
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.modal-slot-btn {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-sec);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s var(--ease-spring);
+}
+
+.modal-slot-btn[aria-pressed="true"] {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.filter-modal-footer {
+  display: flex;
+  gap: 10px;
+  padding: 14px 20px calc(18px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.btn-secondary {
+  flex: 1;
+  height: 46px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary {
+  flex: 2;
+  height: 46px;
+  border-radius: var(--radius-md);
+  border: 0;
+  background: var(--chip-active-bg);
+  color: var(--chip-active-fg);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px -4px var(--gold-glow);
+  transition: transform 0.2s var(--ease-bounce);
+}
+.btn-primary:active { transform: scale(0.97); }
+
+/* Film Detail Modal Specifics */
+.modal-hero {
+  position: relative;
+  min-height: 195px;
+  padding: 22px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  color: #FFFFFF;
+}
+
+.modal-hero-bg { position: absolute; inset: 0; z-index: 0; }
+.modal-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.92) 8%, rgba(15, 23, 42, 0.45) 65%, rgba(15, 23, 42, 0.25) 100%);
+  z-index: 1;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(6px);
+  color: #FFFFFF;
+  font-size: 1.3rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.modal-hero-content { position: relative; z-index: 2; }
+.modal-badge {
+  display: inline-block;
+  background: #F59E0B;
+  color: #090A0F;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 7px;
+  margin-bottom: 8px;
+}
+
+.modal-title { margin: 0; font-size: 1.34rem; font-weight: 800; line-height: 1.25; color: #FFFFFF; }
+.modal-sub { font-size: 0.83rem; color: #E2E8F0; margin-top: 4px; }
+
+.modal-body {
+  padding: 16px 20px calc(24px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  max-height: calc(90vh - 195px);
+}
+
+.info-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.info-pill {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+}
+.info-pill span { display: block; color: var(--text-mut); font-size: 0.68rem; font-weight: 600; }
+.info-pill b { color: var(--text); font-weight: 700; }
+
+.detail-block { margin-bottom: 18px; }
+.detail-block h4 {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.synopsis-en { font-size: 0.89rem; color: var(--text-sec); margin: 0 0 12px; line-height: 1.65; }
+.synopsis-ml {
+  font-family: var(--font-ml);
+  font-size: 0.87rem;
+  color: var(--text);
+  background: var(--ml-bg);
+  border-left: 3px solid var(--gold);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 11px 14px;
+  border-radius: 0 12px 12px 0;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.credits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 13px;
+  border-radius: var(--radius-md);
+  font-size: 0.81rem;
+}
+.credits-grid div span { display: block; font-size: 0.69rem; color: var(--text-mut); font-weight: 600; }
+
+.other-show-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  margin-bottom: 8px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s var(--ease-spring);
+}
+.other-show-btn:hover {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  transform: translateX(3px);
+}
+
+.watchlist-pill {
+  margin-top: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 99px;
+  border: 1px solid var(--gold);
+  background: var(--surface-2);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 54px 20px;
+  color: var(--text-mut);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border);
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-logo">31</div>
+      <div class="brand-text">
+        <h1>IFFK 2026</h1>
+        <span>11–18 Dec · Thiruvananthapuram</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="theme-switch" id="themeToggle" aria-label="Switch Theme" title="Switch Light / Dark Theme">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark</span>
+      </button>
+      <button class="icon-btn" id="sortDirBtn" title="Reverse Order" aria-label="Reverse Order">⇅</button>
+      <button class="icon-btn" id="guideBtn" title="Venues & Sections" aria-label="Venues & Sections">ⓘ</button>
+    </div>
+  </div>
+
+  <!-- Search Input + Right Side Filter Icon Button -->
+  <div class="search-row">
+    <div class="search-box">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="Search films, directors, actors, country..." autocomplete="off">
+      <button id="clr" aria-label="Clear">×</button>
+    </div>
+    <button class="filter-trigger-btn" id="openFilterBtn" aria-label="Additional Filters" title="Additional Filters">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+      <span>Filters</span>
+      <span class="filter-badge" id="filterCountBadge">0</span>
+    </button>
+  </div>
+
+  <!-- Day Filter Remains Here -->
+  <div class="scroll-row" id="days"></div>
+</header>
+
+<!-- Active Applied Filters & Clear Option -->
+<div class="active-tags" id="tags"></div>
+
+<main class="container">
+  <div class="meta-bar">
+    <span id="cnt">Loading screenings...</span>
+    <span id="viewToggle" style="color:var(--gold);font-weight:800;cursor:pointer;">Group by Time</span>
+  </div>
+  <div id="out"></div>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" data-tab="all">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Schedule
+  </button>
+  <button class="nav-item" data-tab="fav">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+    Watchlist (<span id="favCount">0</span>)
+  </button>
+  <button class="nav-item" data-tab="venues">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Venues & Key
+  </button>
+</nav>
+
+<!-- Additional Filters Popup Dialog -->
+<dialog id="filterDlg">
+  <div class="filter-modal-header">
+    <h3>Filter Screenings</h3>
+    <button class="filter-close-btn" id="closeFilterBtn" aria-label="Close Filters">×</button>
+  </div>
+  <div class="filter-modal-body">
+    <div class="filter-group">
+      <label for="mVen">Theatre / Venue</label>
+      <select id="mVen" class="modal-select"></select>
+    </div>
+
+    <div class="filter-group">
+      <label for="mSec">Programme Section</label>
+      <select id="mSec" class="modal-select"></select>
+    </div>
+
+    <div class="filter-group">
+      <label>Show Time Slot</label>
+      <div class="slot-grid" id="mSlots">
+        <button type="button" class="modal-slot-btn" data-mslot="" aria-pressed="true">All Times</button>
+        <button type="button" class="modal-slot-btn" data-mslot="Morning" aria-pressed="false">Morning (&lt;12 PM)</button>
+        <button type="button" class="modal-slot-btn" data-mslot="Afternoon" aria-pressed="false">Afternoon (12–5 PM)</button>
+        <button type="button" class="modal-slot-btn" data-mslot="Evening" aria-pressed="false">Evening (5–9 PM)</button>
+        <button type="button" class="modal-slot-btn" data-mslot="Night" aria-pressed="false" style="grid-column:1/-1">Night &amp; Midnight (9 PM+)</button>
+      </div>
+    </div>
+
+    <div class="filter-group" style="margin-bottom:4px">
+      <label for="mSort">Sort By</label>
+      <select id="mSort" class="modal-select">
+        <option value="time">Show Time</option>
+        <option value="day">Day &amp; Time</option>
+        <option value="venue">Theatre Name</option>
+        <option value="title">Film Title (A–Z)</option>
+      </select>
+    </div>
+  </div>
+  <div class="filter-modal-footer">
+    <button type="button" class="btn-secondary" id="clearPopupFiltersBtn">Clear All</button>
+    <button type="button" class="btn-primary" id="applyFiltersBtn">Apply Filters</button>
+  </div>
+</dialog>
+
+<!-- Film Details Popup Dialog -->
+<dialog id="dlg">
+  <div class="modal-hero" id="dhero">
+    <div class="modal-hero-bg" id="dheroBg"></div>
+    <div class="modal-hero-overlay"></div>
+    <button class="modal-close" data-close aria-label="Close">×</button>
+    <div class="modal-hero-content">
+      <span class="modal-badge" id="dsec"></span>
+      <h3 class="modal-title" id="dt"></h3>
+      <div class="modal-sub" id="dsub"></div>
+    </div>
+  </div>
+  <div class="modal-body" id="dbody"></div>
+</dialog>
+
+<script>
+const KEYS = {
+  AF:"Africa: Whispers of the Continent", AIC:"American Independent Cinema", ASN:"ASEAN",
+  AT:"Arabian Tales", AW:"The Year of Andrzej Wajda", CD:"Critics' Discovery",
+  CEN:"Centenary Screening", CF:"Country Focus: China", CFF:"Contemporary Filmmakers in Focus",
+  CSR:"The Gaze of Becoming: Céline Sciamma", FW:"Festival Winners", HF:"Horror Flicks",
+  HOM:"Homage", IC:"International Competition", ICN:"Indian Cinema Now", JF:"Jury Films",
+  KR:"Kinetic Reveries (Animation)", KS:"Kaleidoscope", LAM:"Latin America",
+  MCT:"Malayalam Cinema Today", MK:"Miss Kumari Films", MKF:"The Makhmalbafs",
+  NE:"Films From North East", NW:"IFFK+: The NEXT Wave", PNR:"Prem Nazir Retrospective",
+  RC:"Restored Classics", RPA:"Retrospective: Pedro Almodóvar", SC:"She Cinema",
+  SOC:"Spirit of Cinema Award", SS:"Special Screening", WC:"World Cinema"
+};
+
+/* Festival Book Metadata Dictionary */
+const BOOK_DATA = {
+  "A Journey on Foot": {
+    lang:"Malayalam", cast:"Mammootty, Indrans, Grace Antony, Aliyar", crew:"Screenplay: Adoor Gopalakrishnan, K V Mohan Kumar | DoP: Shehnad Jalal | Music: Mujeeb Majeed",
+    en:"Dr. Devadas, a respected physician, leaves his successful career and comforts to serve an underprivileged tribal community. With the support of a devoted nurse and compounder, he establishes a modest healthcare center despite harsh conditions.",
+    ml:"ഡോക്ടർ ദേവദാസ് നല്ല ശമ്പളവും സേവനവ്യവസ്ഥകളും ലഭ്യമായിരുന്ന നഗരത്തിലെ ജോലി ഉപേക്ഷിച്ചു ഗാന്ധിജിയുടെ ആദർശധീരതയിൽ ആകൃഷ്ടനായി ആരോഗ്യ പരിരക്ഷണം ദുർലഭമായ ഗിരിവർഗ്ഗപ്രദേശത്തെത്തി ഒരു ആതുരാലയം സ്ഥാപിച്ചു സൗജന്യമായി ചികിത്സ നൽകിത്തുടങ്ങുന്നു."
+  },
+  "Bonolata Sen": {
+    lang:"Bengali", cast:"Khairul Bashar, Sohel Mondol, Masuma Rahman Nabila", crew:"DoP: Ridoy Sarker | Music: Bappa Mazumder",
+    en:"In a centuries-old perfume distillery, poet Jibanananda Das is captivated by a haunting vision. Elsewhere, his alter ego, Moheen, wanders a surreal, timeless landscape seeking the elusive muse, Bonolata Sen.",
+    ml:"നൂറ്റാണ്ടുകൾ പഴക്കമുള്ള ഒരു സുഗന്ധദ്രവ്യ നിർമ്മാണശാലയിൽ വെച്ച്, കവി ജീബനാനന്ദ ദാസ് മായാത്ത ഒരു ദർശനത്തിൽ ആകൃഷ്ടനാകുന്നു. അദ്ദേഹത്തിന്റെ അപരവ്യക്തിത്വമായ മൊഹീൻ തന്റെ പ്രചോദനമായ ബോനോലതാ സെന്നിനെ തേടി അലയുന്നു."
+  },
+  "Embers": {
+    lang:"Mandarin Chinese", cast:"Jia Song, Qi Wen, Feng Zu", crew:"DoP: Cong Zhou | Music: Hank Lee",
+    en:"Huang Yan, a cremator, lives a detached life, indifferent to death. When she accidentally mixes the ashes of two deceased individuals and is diagnosed with lung cancer, she embarks on a frantic journey to restore the truth.",
+    ml:"ശ്മശാന ജീവനക്കാരിയായ ഹുവാങ് യാൻ, മരിച്ച രണ്ട് വ്യക്തികളുടെ ചിതാഭസ്മം അബദ്ധത്തിൽ പരസ്പരം മാറിപ്പോകുന്നതോടെ തകിടം മറിയുന്ന ജീവിതത്തെ തിരിച്ചുപിടിക്കാൻ നടത്തുന്ന വിചിത്രമായ യാത്ര."
+  },
+  "Gugu's World": {
+    lang:"Portuguese", cast:"Yuri Gomes, Teca Pereira", crew:"Screenplay: André Araújo | DoP: Luciana Baseggio",
+    en:"With a football at his feet and a heart that doesn't fit the lines drawn for him, a boy watches the place where he feels whole beginning to slip away.",
+    ml:"കാൽക്കീഴിൽ ഫുട്ബോളും, തനിക്കായി വരച്ച അതിരുകളിൽ ഒതുങ്ങാത്ത ഹൃദയവുമായി, തനിക്ക് പൂർണ്ണത തോന്നുന്ന ഇടം കൈവിട്ടുപോകുന്നത് നോക്കിനിൽക്കുന്ന ഒരു ആൺകുട്ടിയുടെ കഥ."
+  },
+  "I am Mario": {
+    lang:"Spanish", cast:"Oustin de León, Héctor Kotsifakis, Ruth Ramos, Mayra Batalla", crew:"DoP: Gerard Uzcategui | Music: Axel Ricco",
+    en:"A forty-year-old trans taxi driver faces an unexpected pregnancy that opens the possibility of fulfilling his dream of becoming a father. The film explores identity, body, and masculinity.",
+    ml:"നാല്പത് വയസ്സുള്ള ട്രാൻസ് പുരുഷനായ ടാക്സി ഡ്രൈവർ അപ്രതീക്ഷിതമായ ഒരു ഗർഭധാരണത്തെ നേരിടുന്നു. പിതാവാകണം എന്ന തന്റെ സ്വപ്നം സഫലമാക്കാനുള്ള സാധ്യതയാണ് അത് തുറന്നുതരുന്നത്."
+  },
+  "Members of the Problematic Family": {
+    lang:"Tamil", cast:"Karuththadayan, A.ra. Ajith Kumar, Uvesri, Kanchana Senthil", crew:"DoP: Siddharth Kathir | Editor: Ganesh Nandhakumar P",
+    en:"A widowed mother, an impatient uncle, an ailing grandfather, and a detached aunt stumble through grief, guilt, memory, and yearning over the death of the alcoholic son across four chapters.",
+    ml:"കുടുംബത്തിലെ മദ്യപാനിയായ മകന്റെ മരണശേഷം ദുഃഖം, കുറ്റബോധം, ഓർമ്മകൾ എന്നിവയിലൂടെ കടന്നുപോകുന്ന ഒരു കുടുംബത്തിന്റെ നാല് അധ്യായങ്ങളിലുള്ള കഥ."
+  },
+  "Ouroboros": {
+    lang:"Russian, Uzbek", cast:"Shaxrizoda Kamaldinova, Agne Ditkovskyte, Aleksei Serebryakov", crew:"DoP: Boris Litovchenko | Music: Qaraqoom",
+    en:"Lola, a girl in an orphanage, wants only her biological mother, Afina, who is just out of prison. Lola refuses to let her go, and the two travel across Uzbekistan together.",
+    ml:"അനാഥാലയത്തിലെ പെൺകുട്ടിയായ ലോല, ജയിലിൽ നിന്ന് ഇറങ്ങിയ സ്വന്തം അമ്മയായ അഫീനയെ വിട്ടുകൊടുക്കാൻ തയ്യാറാകാതെ ഉസ്ബെക്കിസ്ഥാനിലൂടെ നടത്തുന്ന യാത്ര."
+  },
+  "People's Child": {
+    lang:"Persian", cast:"Mahbod Jahanoosh, Gohar Kheirandish", crew:"DoP: Milad Partovi | Music: Christophe Rezaei",
+    en:"With the 1979 Iran Revolution, children from an orphanage are forced to live independently. One child discovers he was found in a shop years ago and sets out to find his real family.",
+    ml:"1979-ലെ ഇറാനിയൻ വിപ്ലവത്തെ തുടർന്ന് അനാഥാലയത്തിൽ നിന്ന് പുറത്താകുന്ന ഒരു ബാലൻ, വർഷങ്ങൾക്ക് മുമ്പ് ഒരു കടയിൽ നിന്ന് ലഭിച്ചതാണെന്ന് തിരിച്ചറിഞ്ഞ് സ്വന്തം കുടുംബത്തെ തേടി നടത്തുന്ന യാത്ര."
+  },
+  "Selvi": {
+    lang:"Tamil", cast:"Anjali Patil, Swathy Krishnan, Vinoth Kishan, Raja Krishnamoorthy", crew:"DoP: Bargav Sridhar | Editor: A. Sreekar Prasad",
+    en:"After her best friend Kavitha's sudden collapse, Selvi, a home care nurse, takes on her shifts in addition to her own, confronting the weight of guilt, love, and survival.",
+    ml:"ഉറ്റ സുഹൃത്ത് കവിത തളർന്നുവീണതോടെ അവളുടെ ഷിഫ്റ്റുകൾ കൂടി ഏറ്റെടുത്ത് വയോധികരെ പരിചരിക്കുന്ന ഹോം കെയർ നഴ്സായ സെൽവിയുടെ അതിജീവനത്തിന്റെ കഥ."
+  },
+  "Silenced Nights": {
+    lang:"Tagalog", cast:"Nico Antonio, Lotlot De Leon, Ina Feleo", crew:"Screenplay: Troy Espiritu | DoP: Albert Banzon",
+    en:"Set in urban Manila during the height of a brutal drug war, transient laborer Andoy witnesses the execution of a teenage student and withdraws into silence.",
+    ml:"മനില നഗരത്തിലെ ലഹരിമരുന്ന് വേട്ടയ്ക്കിടെ ഒരു കൗമാരക്കാരൻ വധിക്കപ്പെടുന്നതിന് സാക്ഷിയാകുന്ന കൂലിത്തൊഴിലാളി ആൻഡോയ് മൗനത്തിലേക്ക് ഒതുങ്ങുന്ന കഥ."
+  },
+  "Slumber": {
+    lang:"Persian", cast:"Reza Attaran, Merila Zarei, Hoda Zeynolabedin", crew:"DoP: Massoud Salami | Music: Hamed Sabet",
+    en:"Mojtaba suffers from insomnia. One day a mysterious woman begins appearing in his dreams and creates a crack in his unsatisfying daily life.",
+    ml:"ഉറക്കമില്ലായ്മയാൽ ബുദ്ധിമുട്ടുന്ന മൊജ്തബയുടെ സ്വപ്നങ്ങളിൽ നിഗൂഢയായ ഒരു സ്ത്രീ പ്രത്യക്ഷപ്പെടാൻ തുടങ്ങുന്നതോടെ ജീവിതത്തിലുണ്ടാകുന്ന മാറ്റങ്ങൾ."
+  },
+  "Sweet Violence": {
+    lang:"Spanish", cast:"Esteban Bigliardi, Gabriela Iribarren, Eduardo Miglionico", crew:"DoP: Federico Bazzi | Editor: Mauro Sarser",
+    en:"A family plans to murder their daughter's killer after he is released from a twenty-year prison sentence. Still pleading innocence, the ex-convict tries to rebuild his life.",
+    ml:"ഇരുപത് വർഷത്തെ ജയിൽവാസത്തിന് ശേഷം പുറത്തിറങ്ങുന്ന തങ്ങളുടെ മകളുടെ ഘാതകനെ കൊലപ്പെടുത്താൻ ഒരു കുടുംബം പദ്ധതിയിടുന്നു."
+  },
+  "The Silent Virgin": {
+    lang:"Spanish", cast:"Zamira Franco, Mercedes Hernández, Ruth Ramos", crew:"DoP: Martín Boege | Music: Julio de la Rosa",
+    en:"Valeria lives trapped under her mother's control in Mexico City until she meets Tania, who leads her to challenge maternal authority and the injustices surrounding her.",
+    ml:"അമ്മയുടെ നിയന്ത്രണങ്ങൾക്കും കോടതിയിലെ വിരസമായ ജോലിക്കും ഇടയിൽ കുടുങ്ങിക്കിടക്കുന്ന വലേറിയയുടെ ജീവിതം ടാനിയയെ കണ്ടുമുട്ടുന്നതോടെ മാറുന്നു."
+  },
+  "The Soul Whisperer": {
+    lang:"Malayalam", cast:"Dileesh Pothen, Pauli Valsen, Jeo Baby, Srikanth Murali", crew:"DoP: Swaroop Sobha Sankar | Music: Milad Movahedi",
+    en:"An aging traditional practitioner tasked with whispering final prayers to ease the transition of the dying must confront her own unhealed emotional fractures.",
+    ml:"മരണാസന്നരായവരുടെ അന്ത്യയാത്ര സുഗമമാക്കാൻ അന്തിമ പ്രാർത്ഥനകൾ കാതിൽ മന്ത്രിക്കുന്ന വയോധികയായ ഒരു പാരമ്പര്യകർമ്മിയുടെ കഥ."
+  },
+  "Eko": {
+    lang:"Malayalam", cast:"Sandeep Pradeep, Biana Momin, Saurabh Sachdeva, Vineeth, Narain, Binu Pappu", crew:"Screenplay & DoP: Bahul Ramesh | Music: Mujeeb Majeed",
+    en:"In the misty Kaattukunnu hills, an elderly woman and her caretaker confront past memories while a hunted dog breeder named Kuriyachan eludes capture.",
+    ml:"മഞ്ഞുമൂടിയ കാട്ടുകുന്ന് മലനിരകളിൽ, ഒരു വൃദ്ധയും അവരെ പരിചരിക്കുന്നയാളും ഭൂതകാലസ്മരണകളെ നേരിടുമ്പോൾ വേട്ടയാടപ്പെടുന്ന നായവളർത്തുകാരൻ കുരിയച്ചൻ പിടികൊടുക്കാതെ രക്ഷപ്പെടുന്നു."
+  },
+  "A Duck Tale": {
+    lang:"Malayalam", cast:"Salmanul, Rithwik, Melwin Johny, Arya, Anu Prabha", crew:"Producer: A V Anoop | DoP: Arun Sekhar | Music: Varkey",
+    en:"Set throughout a single afternoon in the Kerala backwaters. Five-year-old Aaron longs for duck curry, forcing his unemployed uncle Bibin into a series of rural misadventures.",
+    ml:"കേരളത്തിലെ കായൽത്തീരഗ്രാമത്തിലെ ഒരൊറ്റ ഉച്ചനേരത്തിൽ താറാവുകറി കൊതിക്കുന്ന അഞ്ചുവയസ്സുകാരൻ ആരോണിനായി അമ്മാവൻ ബിബിൻ നടത്തുന്ന രസകരമായ യാത്ര."
+  },
+  "A Lone Jamun Tree": {
+    lang:"Malayalam", cast:"Beena R Chandran, Ashwathy B, Uma KP, Sreejith", crew:"DoP: Mridul S | Music: Sudeep Palanad",
+    en:"Maya, a celebrated theatre actor in her sixties, navigates life with dementia as fragments of her past roles and unresolved trauma surface.",
+    ml:"അറുപതിനോടടുത്ത പ്രായത്തിൽ ഡിമെൻഷ്യയോടൊപ്പം ജീവിതം തുടരുന്ന പ്രശസ്ത നാടകനടി മായയുടെ ഓർമ്മകളുടെയും നാടകജീവിതത്തിന്റെയും കഥ."
+  },
+  "Domestic Circus": {
+    lang:"Malayalam", cast:"Anoop Mohandas, Devagi Bhagi, Jithin Puthanchery, Prasanth Madhav", crew:"DoP: Atal Krishnan | Editor: Thamjeed Thaha",
+    en:"A visceral exploration of frustration through a hyperlinked narrative following interconnected incidents triggered by a trivial domestic dispute.",
+    ml:"നിസ്സാരമെന്നു തോന്നുന്ന ഒരു കുടുംബകലഹത്തിൽ തുടങ്ങി പരസ്പരം കണ്ണിചേർന്ന സംഭവപരമ്പരകളിലൂടെ മുന്നേറുന്ന ഹൈപ്പർലിങ്ക് ചിത്രം."
+  },
+  "Kallalan": {
+    lang:"Mavila Tulu / Malayalam", cast:"Rajesh Vallamthatta, Kannan C Edamunda, Radhika Ennapara", crew:"Screenplay: Ratheesh Panamthode, Ajai Praseed",
+    en:"Set in Kasaragod, exploring the forgotten history of a marginalised indigenous community and Kallalan, a traditional Theyyam performer.",
+    ml:"കാസർഗോഡ് പശ്ചാത്തലമാക്കി പാർശ്വവൽക്കരിക്കപ്പെട്ട ഒരു ആദിമസമൂഹത്തിന്റെയും തെയ്യം കലാകാരനായ കള്ളാളന്റെയും ചരിത്രം അന്വേഷിക്കുന്ന ചിത്രം."
+  },
+  "Leftover": {
+    lang:"Malayalam", cast:"Arjun Radhakrishnan, Zarin Shihab, Tanmay Dhanania, Shweta Basu Prasad", crew:"DoP: Sharan Velayudhan | Editor: A. Sreekar Prasad | Music: Christo Xavier",
+    en:"After learning a painful truth about their lost son, a forest officer and his wife set out in search of him, entering the forgotten world of the displaced.",
+    ml:"തങ്ങളുടെ നഷ്ടപ്പെട്ട മകനെക്കുറിച്ചുള്ള നോവിക്കുന്ന സത്യം അറിഞ്ഞതിനെത്തുടർന്ന് ഒരു ഫോറസ്റ്റ് ഓഫീസറും ഭാര്യയും അവനെ തേടിയിറങ്ങുന്നു."
+  },
+  "Metro Paramo": {
+    lang:"Malayalam", cast:"Siju Wilson, Ameesha Yashica", crew:"DoP: Mukesh Muraleedharan | Music: Sreevalsan J Menon",
+    en:"In a bustling city, a food delivery rider who escapes into solo theatre and a light-and-sound worker collide at an intimate metro theatre.",
+    ml:"തിരക്കേറിയ നഗരത്തിൽ ഭക്ഷണവിതരണ റൈഡറായ യുവതിയും ലൈറ്റ് ആൻഡ് സൗണ്ട് കടയിലെ ജീവനക്കാരനും ഒരു ചെറിയ മെട്രോ തിയേറ്ററിൽ കണ്ടുമുട്ടുന്നു."
+  },
+  "Mosco": {
+    lang:"Malayalam", cast:"Manikandan Pallipatt, Biju Manjooran, Franco Davis Manjila", crew:"Screenplay: Rahul Suresh | DoP: Sougandh S U",
+    en:"A political mockumentary set in a migrant settlement where a trivial quarrel escalates into a community-wide conflict after a funeral procession is obstructed.",
+    ml:"ഒരു കുടിയേറ്റകോളനിയിൽ രണ്ടു കുട്ടികൾ തമ്മിലുണ്ടാകുന്ന നിസ്സാര വഴക്ക് വലിയ സാമൂഹിക സംഘർഷമായി മാറുന്ന രാഷ്ട്രീയ മോക്കുമെന്ററി."
+  },
+  "Not A Cinema": {
+    lang:"Malayalam", cast:"Bobby Balakrishnan, M S Sreenivasan, Eldho Thomas", crew:"Screenplay: Akhila Deepalakshmi | DoP: Godwin Antony Titus",
+    en:"A man leaves behind an ordinary life to pursue cinema, finding himself trapped between hope and silence in a small rented room.",
+    ml:"സാധാരണജീവിതം ഉപേക്ഷിച്ച് സിനിമയ്ക്കു പിന്നാലെ ഇറങ്ങിത്തിരിക്കുന്ന ഒരാൾ പ്രതീക്ഷയ്ക്കും മൗനത്തിനുമിടയിൽ കുടുങ്ങിപ്പോകുന്ന കഥ."
+  },
+  "Rivo Rukiyah": {
+    lang:"Malayalam, Urdu", cast:"Adhithiya Baby, Majeed P Haneefa, Jeo Baby, Sohan Sinulal", crew:"Screenplay: Sarathkumar V | DoP: Newton Thamilarasan",
+    en:"Follows a single day in the life of Rukiyah, a young woman working as an online taxi driver, encountering diverse passengers and stories.",
+    ml:"ഓൺലൈൻ ടാക്സി സേവനമായ 'റിവോ'യിൽ ഡ്രൈവറായി ജോലിചെയ്യുന്ന യുവതി റുക്കിയയുടെ ഒരു ദിവസത്തെ യാത്രകളും അനുഭവങ്ങളും."
+  },
+  "The Uncertainty Principle": {
+    lang:"Malayalam", cast:"Roshan Mathew, Divya Prabha, Vinay Forrt, Mahesh Narayanan, Santhy Balachandran", crew:"DoP & Editor: Don Palathara | Music: Basil C J",
+    en:"Set in Kochi, following young people trying to build lives in independent cinema as the boundaries between lived experience and cinematic fiction blur.",
+    ml:"കൊച്ചി പശ്ചാത്തലമാക്കി സ്വതന്ത്രസിനിമയിൽ ജീവിതം കെട്ടിപ്പടുക്കാൻ ശ്രമിക്കുന്ന ഒരുകൂട്ടം ചെറുപ്പക്കാരുടെ കഥ."
+  },
+  "Trace of Wind": {
+    lang:"Malayalam", cast:"Sharon Manuel Joy", crew:"Screenplay, DoP & Music: Sharon Manuel Joy",
+    en:"A young man, falsely accused of murdering his girlfriend, returns to his hometown on bail to prove his innocence and uncover deeper truths.",
+    ml:"കാമുകിയെ കൊലപ്പെടുത്തിയെന്ന വ്യാജാരോപണത്തിനിരയായ യുവാവ് ജാമ്യത്തിലിറങ്ങി സത്യം പുറത്തുകൊണ്ടുവരാൻ നടത്തുന്ന അന്വേഷണം."
+  },
+  "No Good Men": {
+    lang:"Dari, Pashto", cast:"Shahrbanoo Sadat, Anwar Hashimi, Liam Hussaini", crew:"DoP: Virginie Surdej | Editor: Alexandra Strauss",
+    en:"Kabul 2021, right before the Taliban's return. Naru, the only camerawoman at Kabul's main TV station, teams up with journalist Qodrat to report on the city's last days of freedom.",
+    ml:"2021-ലെ കാബൂളിൽ താലിബാൻ തിരിച്ചുവരവിന് തൊട്ടുമുമ്പ് പ്രധാന ടിവി സ്റ്റേഷനിലെ ഏക വനിതാ ക്യാമറാമാനായ നാരുവിന്റെ പോരാട്ടത്തിന്റെ കഥ."
+  },
+  "Wolf and Sheep": {
+    lang:"Dari", cast:"Sediqa, Qodrat, Amina", crew:"Producer: Katja Adomeit | DoP: Virginie Surdej",
+    en:"In rural Afghanistan, shepherd children own the mountains. Eleven-year-old outcasts Sediqa and Qodrat form an unlikely friendship.",
+    ml:"ഗ്രാമീണ അഫ്ഗാനിസ്ഥാനിലെ മലനിരകളിൽ ആട്ടിടയന്മാരായ കുട്ടികളുടെ ലോകവും സെദീഖയുടെയും ഖൊദ്രത്തിന്റെയും സൗഹൃദവും."
+  },
+  "The Orphanage": {
+    lang:"Dari, Russian, Hindi-Urdu", cast:"Qodratollah Qadiri, Sediqa Rasuli, Anwar Hashimi", crew:"DoP: Virginie Surdej | Editor: Alexandra Strauss",
+    en:"Set in late-1980s Kabul, 15-year-old Qodrat survives by scalping cinema tickets and daydreaming himself into classic Bollywood movies.",
+    ml:"1980-കളുടെ അവസാനത്തിൽ കാബൂളിൽ സിനിമാ ടിക്കറ്റുകൾ മറിച്ചുവിറ്റ് ജീവിക്കുന്ന 15-കാരൻ ഖൊദ്രത്തിന്റെ അനാഥാലയ ജീവിതം."
+  },
+  "Not at Home": {
+    lang:"Dari, German", cast:"Hilla Wali Mohammad, Nikmal Dostakhel", crew:"Director: Shahrbanoo Sadat, Katja Adomeit",
+    en:"Blending fiction with real refugee camp settings, exploring alienation and belonging between Kabul and an isolated camp in Germany.",
+    ml:"കാബൂളിലെ ഒരു കുടുംബത്തിന്റെയും ജർമ്മനിയിലെ അഭയാർത്ഥി ക്യാമ്പിലെ ഒരു പെൺകുട്ടിയുടെയും അന്യവൽക്കരണത്തിന്റെ കഥ."
+  },
+  "Jeanne Dielman, 23 Commerce Quay, 1080 Brussels": {
+    lang:"French", cast:"Delphine Seyrig, Jan Decorte, Henri Storck", crew:"DoP: Babette Mangolte | Editor: Patricia Canino",
+    en:"Jeanne Dielman, a widowed mother living with her teenage son, has an organized everyday routine that slowly begins to unravel.",
+    ml:"കൗമാരക്കാരനായ മകനൊപ്പം കഴിയുന്ന വിധവയായ ഷാൻ ഡീൽമാന്റെ സൂക്ഷ്മമായി നിയന്ത്രിച്ചുപോന്ന ദിനചര്യകൾ മാറാൻ തുടങ്ങുമ്പോഴുണ്ടാകുന്ന പ്രത്യാഘാതങ്ങൾ."
+  },
+  "Chinthavishtayaya Shyamala": {
+    lang:"Malayalam", cast:"Sreenivasan, Sangeetha, Thilakan, Innocent, Nedumudi Venu", crew:"DoP: S. Kumar | Music: Johnson",
+    en:"Vijayan, an irresponsible schoolteacher, abandons his family to pursue a carefree spiritual life, only to return and find his wife Shyamala thriving independently.",
+    ml:"ഉത്തരവാദിത്തമില്ലാത്ത അധ്യാപകനായ വിജയൻ കുടുംബം ഉപേക്ഷിച്ച് ആശ്രമത്തിലേക്ക് പോകുന്നതും തിരികെ എത്തുമ്പോൾ ഭാര്യ ശ്യാമള സ്വന്തം കാലിൽ നിൽക്കുന്നതും കാണുന്ന ക്ലാസിക് ചിത്രം."
+  },
+  "The Black Jew": {
+    lang:"Malayalam", cast:"Salim Kumar, Ramesh Pisharody, Babu Annur, Jaffer Idukki", crew:"Editor: Premsai | Music: B.R. Bijuram",
+    en:"Aaron Eliyahu travels to Mala in Kerala to explore his Jewish ancestry, leading to profound questions of heritage and identity.",
+    ml:"തന്റെ ജൂത വംശപാരമ്പര്യത്തെക്കുറിച്ച് അന്വേഷിക്കാനായി ആരോൺ എലിയാഹു കേരളത്തിലെ മാളയിലേക്ക് നടത്തുന്ന യാത്ര."
+  },
+  "Sing Geetham": {
+    lang:"Telugu", cast:"Ayaan Khan, Ahilya Bamroo, Shalini Kondepudi", crew:"Producer: Nag Ashwin | Music: Devi Sri Prasad",
+    en:"Pratap travels to a mysterious village called Kuberapuram where a strange curse forces villagers to sing instead of speaking.",
+    ml:"സംസാരിക്കുന്നതിന് പകരം പാടാൻ ഗ്രാമവാസികളെ നിർബന്ധിക്കുന്ന വിചിത്ര ശാപമുള്ള കുബേരപുരം എന്ന ഗ്രാമത്തിലേക്ക് പ്രതാപ് എത്തുന്നു."
+  }
+};
+
+/* Complete 8-Day Screening Data (Days 1 to 8) */
+const SCR = `1|Kairali|10:00|Not Gold / Ne Zoloto|Takhmina Miusse|Russia|64|2025|WC
+1|Kairali|12:00|A Real Man / Un Hombre de Verdad|Liteo Pedregal|Spain|83|2026|WC
+1|Kairali|15:00|Hold Onto Me / Κράτα Με|Myrsini Aristidou|Cyprus, Denmark, USA, Greece|102|2026|WC
+1|Nila|10:30|Staubwelt|Sawandi Groskind|Finland, Sweden|76|2026|WC
+1|Nila|12:30|Language Of The Wind|Shimataver Igbawua|Nigeria|84|2026|AF
+1|Nila|15:00|Petty Thieves / Sitni lopovi|Mate Ugrin|Croatia, Germany, France, Serbia|110|2026|WC
+1|Sree|10:30|The Bovine with the Curved Horns / El bovino de los cuernos curvos|Omar E. Ospina Giraldo|Colombia|80|2026|WC
+1|Sree|12:30|Atlas Of The Universe / Atlasul Universului|Paul Negoescu|Romania, Bulgaria|85|2026|WC
+1|Sree|15:00|Safe Exit|Mohammed Hammad|Egypt, Libya, Tunisia, Qatar, Germany|113|2026|AT
+1|Kalabhavan|10:00|Head to Head / Sar beh Sar|Ghasideh Golmakani|Iran, Germany|80|2026|WC
+1|Kalabhavan|12:00|La La Falls|Alan King|Australia|86|2026|WC
+1|Kalabhavan|15:00|All About My Mother / Todo sobre mi madre|Pedro Almodóvar|Spain, France|101|1999|RPA
+1|Tagore|10:00|The Name of the Song / Sırtına Bir Şey Giy|Oğuz Anbarlı|Turkey|84|2026|WC
+1|Tagore|13:30|Variations on a Theme / Variasies op 'n tema|Jason Jacobs, Devon Delmar|South Africa, Netherlands, Qatar|65|2026|AF
+1|Nishagandhi|18:00|Fjord (Opening Film)|Cristian Mungiu|Romania, Norway, France, Finland, Denmark, Sweden, USA|146|2026|FW
+2|Kairali|09:00|Rose|Markus Schleinzer|Austria, Germany|94|2026|WC
+2|Kairali|11:10|Sing Geetham|Singeetham Srinivasa Rao|India|137|2026|HOM
+2|Kairali|14:05|Jeanne Dielman, 23 Commerce Quay, 1080 Brussels|Chantal Akerman|Belgium, France|202|1975|SC
+2|Kairali|18:05|Eko|Dinjith Ayyathan|India|128|2025|MCT
+2|Kairali|20:50|The Idiot(s)|Małgorzata Szumowska & Michał Englert|Poland, Germany, UK|118|2026|WC
+2|Kairali|23:25|ZI|Kogonada|United States, Hong Kong|100|2026|NW
+2|Nila|07:00|The Days Off / Los Días Libres|Lucila Mariani|Argentina, Brazil, Mexico, France|84|2026|WC
+2|Nila|26:00|3 Weeks After / 3 nedelje posle|Miroslav Terzić|Serbia, Bulgaria, Italy, Croatia, Luxembourg|94|2026|NW
+2|Sree|09:00|Hunter's Moon / Kaati Ri Raati|Ridham Janve|India, Germany|98|2026|ICN
+2|Sree|11:15|Report to Mother / Amma Ariyan|John Abraham|India|115|1986|RC
+2|Sree|14:00|Chinthavishtayaya Shyamala / Pensive Shyamala|Sreenivasan|India|158|1998|HOM
+2|Sree|18:00|Woman Sesame Oil Maker / 香魂女|Xie Fei|China|105|1993|JF
+2|Sree|20:30|The Garden We Dreamed / El jardín que soñamos|Joaquin del Paso|Mexico|102|2026|LAM
+2|Kalabhavan|07:00|Chica Checa|Šimon Holý|Czech Republic, France, Slovakia|97|2026|WC
+2|Kalabhavan|09:15|Take Me Home|Liz Sargent|USA|91|2026|SC
+2|Kalabhavan|11:25|In My Father's Room / Muyou no hito|Maha Harada|Japan|109|2026|WC
+2|Kalabhavan|14:00|Rehmat|Gurvinder Singh|India, France|157|2026|ICN
+2|Kalabhavan|18:00|Soumsoum, the Night of the Stars|Mahamat-Saleh Haroun|France, Chad|101|2026|AF
+2|Kalabhavan|23:00|A Fading Man / Der Verlorene Mann|Wolf Reinhart|Germany|100|2026|WC
+2|Tagore|10:00|A Duck Tale|Arun Varghese|India|99|2026|MCT
+2|Tagore|12:30|Whispers of Shadows / Nashon Pikna|Romi Meitei|India|96|2026|ICN
+2|Tagore|15:00|Trace of Wind|Sharon Manuel Joy|India|81|2026|MCT
+2|Tagore|17:30|A Journey on Foot / Padayaatra|Adoor Gopalakrishnan|India|114|2026|IC
+2|Tagore|20:00|Metro Paramo|Shinos Rahman, Sajas Rahman|India|84|2025|MCT
+2|Tagore|25:00|The Boy Who Counted Cars|Linq Yim|China|104|2026|NW
+2|New Screen 1|09:00|Flies / Moscas|Fernando Eimbcke|Mexico|99|2026|WC
+2|New Screen 1|11:15|About an Intimate Matter / Ekanta Byaktigata Bishoy|Sandeep Kumar Paul|India, United States, United Kingdom|95|2026|KS
+2|New Screen 1|14:00|Everytime|Sandra Wollner|Austria, Germany|124|2026|FW
+2|New Screen 1|18:00|Fruit Gathering / Thit-thee Khu|Aung Phyoe|Myanmar, Czechia, France|97|2026|ASN
+2|New Screen 1|20:30|Fatherland / Ojczyzna|Paweł Pawlikowski|France, Germany, Poland, Italy, UK|82|2026|FW
+2|New Screen 2|09:00|Judas / Habsora al pi Yehuda|Dan Wolman|Israel|82|2022|CFF
+2|New Screen 2|11:00|Poetry Fair / Kavyamela|M Krishnan Nair|India|138|1965|PNR
+2|New Screen 2|14:00|Dweepa / The Island|Girish Kasaravalli|India|134|2002|JF
+2|New Screen 2|18:00|Falling House / Moragheb|Mohsen Gharaei|Iran, USA, Germany|124|2026|WC
+2|New Screen 2|20:40|Le Faux Soir|Michaël R. Roskam|France, Belgium|133|2026|WC
+2|New Screen 3|09:00|Afterimage / Powidoki|Andrzej Wajda|Poland|98|2016|AW
+2|New Screen 3|11:15|Strawberries / La más dulce|Laila Marrakchi|France, Morocco, Spain, Belgium|101|2026|AT
+2|New Screen 3|14:00|Beyond the Clouds / 我本是高山|Zheng Dasheng, Yang Jin|China|131|2023|CF
+2|New Screen 3|18:00|Double Freedom / La libertad doble|Lisandro Alonso|Chile, Argentina, Luxembourg, Germany, UK, USA|100|2026|LAM
+2|New Screen 3|20:30|C.I.D|M Krishnan Nair|India|170|1955|PNR
+2|Kripa Screen 1|09:00|Diane in the Loop / Un détour par Diane|Ann Sirot, Raphaël Balboni|Belgium, France|92|2026|WC
+2|Kripa Screen 1|11:10|Bitter Christmas / Amarga Navidad|Pedro Almodóvar|Spain|111|2026|RPA
+2|Kripa Screen 1|14:00|Complaint No. 713317|Yasser Shafiey|Egypt|80|2025|WC
+2|Kripa Screen 1|18:00|Once Upon A Time Cinema|Mohsen Makhmalbaf|Iran|92|1992|MKF
+2|Kripa Screen 1|20:30|The Friend's House is Here|Hossein Keshavarz, Maryam Ataei|Iran, United States|97|2026|AIC
+2|Artech Screen 1|09:00|A Day in the Life of Jo: Chapter Phaedra|Jacqueline Lentzou|Greece, Germany|89|2026|WC
+2|Artech Screen 1|11:05|You Don't Belong Here / Nu e locul tău aici|Florin Şerban|Romania|154|2026|FW
+2|Artech Screen 1|14:15|People from the Road / Gente de la ruta|Lucas Koziarski|Argentina|68|2026|WC
+2|Artech Screen 1|18:00|Home Stories / Etwas ganz Besonderes|Eva Trobisch|Germany|116|2026|SC
+2|Artech Screen 1|20:35|Salvation / Kurtuluş|Emin Alper|Turkey, France, Netherlands, Greece, Sweden, Saudi Arabia|120|2026|FW
+2|Ajantha|09:00|The Chosen One / Ishanou|Aribam Syam Sharma|India|91|1990|HOM
+2|Ajantha|11:10|The Day I Became a Woman / Roozi ke zan shodam|Marziyeh Meshkiny|Iran|74|2000|JF
+2|Ajantha|14:00|The Black Jew / Karutha Joothan|Salim Kumar|India|120|2017|HOM
+2|Ajantha|18:00|Filipiñana|Rafael Manuel|Philippines, Singapore, UK, France, Netherlands|110|2026|ASN
+2|Ajantha|20:30|Shame And Money|Visar Morina|Kosovo, Germany, Slovenia, North Macedonia, Albania, Belgium|129|2026|WC
+2|Sree Padmanabha|09:00|Jim Queen|Marco Nguyen, Nicolas Athané|France, Belgium|85|2026|KR
+2|Sree Padmanabha|11:00|Septacular: Every colour has its dream / Ezhu Niramulla Swapnam|Priyanandanan T R|India|105|2026|CD
+2|Sree Padmanabha|14:00|The Beloved / El ser querido|Rodrigo Sorogoyen|Spain, France|136|2026|WC
+2|Sree Padmanabha|18:00|Master Bantoo / Ustad Bantoo|Arsh Jain|India|126|2026|ICN
+2|Sree Padmanabha|20:45|Zogsool / Зогсоол|Byamba Sakhya|Mongolia, Germany|109|2026|WC
+2|Devipriya|09:00|Ah Girl / 泡泡糖女孩|Ang Geck Geck Priscilla|Singapore, Hong Kong|99|2026|ASN
+2|Devipriya|11:15|Sudeeptham|Deepesh T|India|81|2025|CD
+2|Devipriya|14:00|Chaogtu with Sarula / 白云之下|Wang Rui|China|110|2019|CF
+2|Devipriya|18:00|The Education of Jane Cumming|Sophie Heldman|Germany, Switzerland, UK|114|2026|SC
+2|Devipriya|20:30|I Plant My Hand in the Garden|Boris Hadžija, Hoda Taheri|Germany, Serbia, USA|83|2026|WC
+2|Aries Audi 1|09:00|And Something Else / I Chto-to Escho|Taymuraz Gogaev|Russia|91|2026|WC
+2|Aries Audi 1|11:10|Tharkam|Sajin Baabu|India|104|2026|CD
+2|Aries Audi 1|14:00|An Evening Ballad / Mwnabili|Bishal Swargiary|India|93|2026|ICN
+2|Aries Audi 1|17:15|Let Us Through, Dear Ancestors / Makikiraan po|Lav Diaz|Philippines|151|2026|WC
+2|Aries Audi 1|20:30|A Good Little Soldier / Un bon petit soldat|Stéphane Brizé|France|102|2026|WC
+2|Aries Audi 4|09:00|Mommy Blue|Bernadette Mayer|Hungary|96|2026|JF
+2|Aries Audi 4|11:15|Birds in the Dark|Shashank Walia|India|142|2026|KS
+2|Aries Audi 4|14:15|A Long Winter|Andrew Haigh|UK, Canada|119|2026|WC
+2|Aries Audi 4|18:00|Union County|Adam Meeks|USA, UK|97|2026|AIC
+2|Aries Audi 4|20:30|In a Whisper / À voix basse|Leyla Bouzid|France, Tunisia|113|2026|AT
+2|Aries Audi 6|09:00|At Night|Beatrice Gibson|France, UK|87|2026|WC
+2|Aries Audi 6|11:05|Sad Girlz / Chicas tristes|Fernanda Tovar|Mexico, Spain, France|90|2026|FW
+2|Aries Audi 6|14:00|Twilight / Sayahnam|R Sarath|India|85|2000|HOM
+2|Aries Audi 6|18:00|Krux|Ulrike Vahl|Poland, Germany|92|2026|WC
+2|Aries Audi 6|20:30|Nowhere to Lay My Eyes|Hong Sang-soo|South Korea|72|2026|FW
+2|Artech Screen 3|09:00|Hadoum / Ivan|Ian de la Rosa|Spain, Germany, Belgium|100|2026|WC
+2|Artech Screen 3|11:15|Queen at Sea|Lance Hammer|UK|121|2026|AIC
+2|Artech Screen 3|14:00|Viva Maria!|Louis Malle|France, Italy|120|1965|HOM
+2|Artech Screen 3|18:00|Titanic Ocean|Konstantina Kotzamani|Spain, France, Greece, Japan, Romania, Germany, Netherlands|130|2026|WC
+2|Artech Screen 3|20:45|How To Divorce During The War / Skyrybos karo metu|Andrius Blaževičius|Lithuania, Luxembourg, Ireland, Czechia|108|2026|WC
+2|Artech Screen 4|09:00|Forever Your Maternal Animal|Valentina Maurel|Costa Rica, Belgium, France, Mexico|100|2026|WC
+2|Artech Screen 4|11:15|Congo Boy|Rafiki Fariala|Central African Republic, DR Congo, France, Italy|91|2026|AF
+2|Artech Screen 4|14:00|Body of Glass|Naemi Ada|France, Germany|90|2026|WC
+2|Artech Screen 4|18:00|Pesar-Madar / Son-Mother|Mahnaz Mohammadi|Iran, Czech Republic|102|2019|CFF
+2|Artech Screen 4|20:30|A Man Of His Time / Notre salut|Emmanuel Marre|France, Belgium|155|2026|WC
+2|Nishagandhi|18:00|Little Mum / Petite Maman|Céline Sciamma|France|72|2021|CSR
+2|Nishagandhi|21:00|Salaam Bombay!|Mira Nair|India, France|113|1988|HOM
+2|Nishagandhi|23:30|Missing / Se busca|Kenya Marquez|Mexico|96|2026|NW
+2|Nishagandhi|26:00|Teenage Sex and Death at Camp Miasma|Jane Schoenbrun|US, Canada|112|2026|HF
+2|Kripa Screen 2|09:00|Hold Onto Me / Κράτα Με|Myrsini Aristidou|Cyprus, Denmark, USA, Greece|102|2026|WC
+2|Kripa Screen 2|14:00|Petty Thieves / Sitni lopovi|Mate Ugrin|Croatia, Germany, France, Serbia|110|2026|WC
+2|Kripa Screen 2|18:00|Marghe and Her Mother / Marghe e sua madre|Mohsen Makhmalbaf|Italy, UK|101|2019|MKF
+2|Kripa Screen 2|20:30|Buddha Collapsed Out of Shame|Hana Makhmalbaf|Iran, France|81|2007|MKF
+3|Kairali|07:00|Ah Girl / 泡泡糖女孩|Ang Geck Geck Priscilla|Singapore, Hong Kong|99|2026|ASN
+3|Kairali|09:15|Once Upon A Time Cinema|Mohsen Makhmalbaf|Iran|92|1992|MKF
+3|Kairali|11:25|The Uncertainty Principle / Ekadesham|Don Palathara|India|121|2026|MCT
+3|Kairali|14:05|The Seen and Unseen / Sekala Niskala|Kamila Andini|Australia, Indonesia, Netherlands, Qatar|95|2017|JF
+3|Kairali|18:00|Leftover|Salim Ahamed|India|121|2026|MCT
+3|Kairali|20:40|Rose|Markus Schleinzer|Austria, Germany|94|2026|WC
+3|Nila|21:00|Coward|Lukas Dhont|Belgium, France, Netherlands|127|2026|WC
+3|Nila|26:00|Septacular: Every colour has its dream / Ezhu Niramulla Swapnam|Priyanandanan T R|India|105|2026|CD
+3|Sree|09:00|Beetlejuice|Tim Burton|USA|92|1988|HOM
+3|Sree|11:10|Not Gold / Ne Zoloto|Takhmina Miusse|Russia|64|2025|WC
+3|Sree|14:00|Neelakuyil|P Bhaskaran, Ramu Kariat|India|183|1954|MK
+3|Sree|18:00|Staubwelt|Sawandi Groskind|Finland, Sweden|76|2026|WC
+3|Sree|20:30|Ria / 리아|Arvin Belarmino|Philippines, Norway, Japan, Netherlands, Saudi Arabia|95|2026|WC
+3|Sree|23:00|The Holy Boy / La valle dei sorrisi|Paolo Strippoli|Italy, Slovenia|122|2025|HF
+3|Kalabhavan|07:00|The Name of the Song / Sırtına Bir Şey Giy|Oğuz Anbarlı|Turkey|84|2026|WC
+3|Kalabhavan|09:00|Lady|Olive Nwosu|UK, Nigeria, USA|93|2026|AF
+3|Kalabhavan|11:10|The Incomplete House / Panitheeratha Veedu|K S Sethumadhavan|India|133|1972|PNR
+3|Kalabhavan|14:00|Supporting Role / Meorekhariskhovani roli|Ana Urushadze|Georgia, Estonia, Türkiye, Switzerland, USA|109|2026|WC
+3|Kalabhavan|18:00|Trace of Wind|Sharon Manuel Joy|India|81|2026|MCT
+3|Kalabhavan|23:00|The Bovine with the Curved Horns|Omar E. Ospina Giraldo|Colombia|80|2026|WC
+3|Tagore|10:00|The Soul Whisperer / Chevittorma|Leo Thaddeus|India, Australia, France, Bangladesh|95|2026|IC
+3|Tagore|12:30|Slumber / Khab|Mani Moghaddam|Iran|106|2026|IC
+3|Tagore|15:00|People's Child / Bache Mardom|Mahmoud Karimi|Iran|117|2025|IC
+3|Tagore|17:35|Members of the Problematic Family|R Gowtham|India|105|2026|IC
+3|Tagore|20:00|Urmi|Deba Prasad Behera|India|80|2026|ICN
+3|Tagore|25:00|ZI|Kogonada|United States, Hong Kong|100|2026|NW
+3|New Screen 1|09:00|Sad Girlz / Chicas tristes|Fernanda Tovar|Mexico, Spain, France|90|2026|FW
+3|New Screen 1|11:05|Josephine|Beth de Araujo|USA|119|2026|SC
+3|New Screen 1|14:00|Congo Boy|Rafiki Fariala|Central African Republic, DR Congo, France, Italy|91|2026|AF
+3|New Screen 1|18:00|A Lone Jamun Tree / Ottanjaavalmaram|Shruthi Sharanyam|India|100|2026|MCT
+3|New Screen 1|20:30|The Guest / Gæsten|Mads Mengel|Denmark|99|2026|WC
+3|New Screen 2|09:00|Hadoum / Ivan|Ian de la Rosa|Spain, Germany, Belgium|100|2026|WC
+3|New Screen 2|11:15|Padatha Painkili|P Subramaniam|India|99|1957|MK
+3|New Screen 2|14:00|The Grey Mare / Sanabi|Aribam Syam Sharma|India|84|1994|HOM
+3|New Screen 2|18:00|Heysel 85|Teodora Ana Mihai|Belgium, Netherlands, Germany, Romania|92|2026|WC
+3|New Screen 2|20:30|Four Seasons in Java|Kamila Andini|Indonesia, Singapore, Philippines, Netherlands, Germany|110|2026|ASN
+3|New Screen 3|09:00|Like mother, like daughter / De Tal Palo|Ivan Ortiz|Puerto Rico|96|2025|LAM
+3|New Screen 3|11:15|Oca|Karla Badillo|Mexico, Argentina|109|2025|SC
+3|New Screen 3|14:00|Jailppulli|P Subramaniam|India|138|1957|MK
+3|New Screen 3|18:00|Halima|Yassine El Idrissi|Morocco|85|2026|WC
+3|New Screen 3|20:30|Head to Head / Sar beh Sar|Ghasideh Golmakani|Iran, Germany|80|2026|WC
+3|Kripa Screen 1|09:00|The River Train / El tren fluvial|Lorenzo Ferro, Lucas A. Vignale|Argentina|75|2026|LAM
+3|Kripa Screen 1|11:00|Salvation / Kurtuluş|Emin Alper|Turkey, France, Netherlands, Greece, Sweden, Saudi Arabia|120|2026|FW
+3|Kripa Screen 1|14:00|Dorothy|Karthik Subbaraj|India|146|2026|KS
+3|Kripa Screen 1|18:00|An Evening Ballad / Mwnabili|Bishal Swargiary|India|93|2026|ICN
+3|Kripa Screen 1|20:30|You Don't Belong Here / Nu e locul tău aici|Florin Şerban|Romania|154|2026|FW
+3|Artech Screen 1|09:00|Sudeeptham|Deepesh T|India|81|2025|CD
+3|Artech Screen 1|11:00|Letters from an Inner Exile / Todo es cárcel|Eloy Enciso Cachafeiro|Spain|109|2026|WC
+3|Artech Screen 1|14:00|Nina Roza|Geneviève Dulude-De Celles|Canada, Bulgaria, Italy, Belgium|103|2026|FW
+3|Artech Screen 1|18:00|Hearing|Lê Bảo|Vietnam, Singapore, Norway, France, Indonesia|128|2026|WC
+3|Artech Screen 1|20:45|Rehmat|Gurvinder Singh|India, France|157|2026|ICN
+3|Ajantha|09:00|Gems / Жемчуг|Tina Barkalaya|Russia, India|93|2025|WC
+3|Ajantha|11:10|Nebula|Mithun Narayan|India|110|2026|CD
+3|Ajantha|14:00|9 / 9 Temples to Heaven|Sompot Chidgasornpongse|Thailand, Norway, France, Singapore, China|140|2026|ASN
+3|Ajantha|18:00|Elephants in the Fog|Abinash Bikram Shah|Nepal, Germany, Brazil, France, Norway|108|2026|WC
+3|Ajantha|20:30|A Place to Heal|Cédric Kahn|France|104|2026|WC
+3|Sree Padmanabha|09:00|A Fading Man / Der Verlorene Mann|Wolf Reinhart|Germany|100|2026|WC
+3|Sree Padmanabha|11:15|The Chosen Day / Vasara|Lekshmi Pushpa|India|73|2026|CD
+3|Sree Padmanabha|14:00|In My Father's Room / Muyou no hito|Maha Harada|Japan|109|2026|WC
+3|Sree Padmanabha|18:00|Wild, Wild East / Dziki, dziki wschód|Jan Holoubek|Poland|108|2026|WC
+3|Sree Padmanabha|20:30|The Bad Son / El mal hijo|Jaime Lorente|Spain|106|2026|WC
+3|Devipriya|09:00|Variations on a Theme|Jason Jacobs, Devon Delmar|South Africa, Netherlands, Qatar|65|2026|AF
+3|Devipriya|11:00|Murders Too Close, Love Too Far|Manju Borah, Dan Wolman|India, Israel|86|2026|CFF
+3|Devipriya|14:00|Tied Hands / Yadaim Kshurot|Dan Wolman|Israel|87|2006|CFF
+3|Devipriya|18:00|The Miserable Mother / Die Miserable Mutter|Susanne Heinrich|Germany|82|2026|WC
+3|Devipriya|20:30|If I Go Will They Miss Me|Walter Thompson-Hernandez|United States|95|2026|WC
+3|Aries Audi 1|09:00|The Days Off / Los Días Libres|Lucila Mariani|Argentina, Brazil, Mexico, France|84|2026|WC
+3|Aries Audi 1|11:00|Everytime|Sandra Wollner|Austria, Germany|124|2026|FW
+3|Aries Audi 1|14:00|Prem XL|Tony Deori Basumatary|India|133|2026|NE
+3|Aries Audi 1|18:00|Whispers of Shadows / Nashon Pikna|Romi Meitei|India|96|2026|ICN
+3|Aries Audi 1|20:30|Complaint No. 713317|Yasser Shafiey|Egypt|80|2025|WC
+3|Aries Audi 4|09:00|I Rarely Wake Up Dreaming|Isabelle Stever|Germany, Ukraine|100|2026|WC
+3|Aries Audi 4|11:15|A Real Man / Un Hombre de Verdad|Liteo Pedregal|Spain|83|2026|WC
+3|Aries Audi 4|14:00|The Huntress / La cazadora|Suzanne Andrews Correa|Mexico, USA|92|2026|SC
+3|Aries Audi 4|18:00|I Matter / Eu Contez|Alina Şerban|Romania, Germany, Belgium|100|2026|SC
+3|Aries Audi 4|20:30|Moonfish|Daniel Zvereff|USA, Italy|89|2026|KR
+3|Aries Audi 6|09:00|Atlas Of The Universe / Atlasul Universului|Paul Negoescu|Romania, Bulgaria|85|2026|WC
+3|Aries Audi 6|11:00|The World Before|Yoon Dan-bi|Republic of Korea|115|2026|WC
+3|Aries Audi 6|14:00|In Which Annie Gives It Those Ones|Pradip Krishen|India|112|1989|RC
+3|Aries Audi 6|18:00|How To Divorce During The War|Andrius Blaževičius|Lithuania, Luxembourg, Ireland, Czechia|108|2026|WC
+3|Aries Audi 6|20:30|Ashes / Ceniza en la Boca|Diego Luna|Mexico, Spain|98|2026|LAM
+3|Artech Screen 3|09:00|Chica Checa|Šimon Holý|Czech Republic, France, Slovakia|97|2026|WC
+3|Artech Screen 3|11:15|Children of the Monkey / I figli della scimmia|Tommaso Landucci|Italy|110|2026|WC
+3|Artech Screen 3|14:00|In the Swirls / Panisokori|Arindam Barooah|India|91|2025|NE
+3|Artech Screen 3|18:00|Prosecution / Staatsschutz|Faraz Shariat|Germany|113|2026|WC
+3|Artech Screen 3|20:30|Birds in the Dark|Shashank Walia|India|142|2026|KS
+3|Artech Screen 4|09:00|Language Of The Wind|Shimataver Igbawua|Nigeria|84|2026|AF
+3|Artech Screen 4|11:00|Before the Final Adieu / Vida Parayum Munpe|Mohan|India|108|1981|PNR
+3|Artech Screen 4|14:00|Le Faux Soir|Michaël R. Roskam|France, Belgium|133|2026|WC
+3|Artech Screen 4|18:00|Be Gone / Chhuak A|Raymond Colney|India|100|2026|NE
+3|Artech Screen 4|20:30|Low Expectations / Lave Forventninger|Eivind Landsvik|Norway, Denmark|105|2026|WC
+3|Nishagandhi|18:00|Hope|Na Hong-jin|South Korea|157|2026|WC
+3|Nishagandhi|21:15|La La Falls|Alan King|Australia|86|2026|WC
+3|Nishagandhi|23:30|The Boy Who Counted Cars|Linq Yim|China|104|2026|NW
+3|Kripa Screen 2|09:00|A Man Of His Time / Notre salut|Emmanuel Marre|France, Belgium|155|2026|WC
+3|Kripa Screen 2|14:00|At Night|Beatrice Gibson|France, UK|87|2026|WC
+3|Kripa Screen 2|18:00|Let Us Through, Dear Ancestors / Makikiraan po|Lav Diaz|Philippines|151|2026|WC
+4|Kairali|07:00|The Chosen Day / Vasara|Lekshmi Pushpa|India|73|2026|CD
+4|Kairali|09:00|Heysel 85|Teodora Ana Mihai|Belgium, Netherlands, Germany, Romania|92|2026|WC
+4|Kairali|11:10|Fatherland / Ojczyzna|Paweł Pawlikowski|France, Germany, Poland, Italy, UK|82|2026|FW
+4|Kairali|14:00|Little Mum / Petite Maman|Céline Sciamma|France|72|2021|CSR
+4|Kairali|18:00|Tharkam|Sajin Baabu|India|104|2026|CD
+4|Kairali|20:30|The Dreamed Adventure / Das geträumte Abenteuer|Valeska Grisebach|Germany, France, Bulgaria, Austria|164|2026|SC
+4|Nila|26:00|Hearing|Lê Bảo|Vietnam, Singapore, Norway, France, Indonesia|128|2026|WC
+4|Sree|09:00|Ria / 리아|Arvin Belarmino|Philippines, Norway, Japan, Netherlands, Saudi Arabia|95|2026|WC
+4|Sree|11:15|Josephine|Beth de Araujo|USA|119|2026|SC
+4|Sree|14:00|Jeanne Dielman, 23 Commerce Quay, 1080 Brussels|Chantal Akerman|Belgium, France|202|1975|SC
+4|Sree|18:00|Chica Checa|Šimon Holý|Czech Republic, France, Slovakia|97|2026|WC
+4|Sree|20:30|Metro Paramo|Shinos Rahman, Sajas Rahman|India|84|2025|MCT
+4|Sree|23:00|Titanic Ocean|Konstantina Kotzamani|Spain, France, Greece, Japan, Romania, Germany, Netherlands|130|2026|WC
+4|Kalabhavan|07:00|A Real Man / Un Hombre de Verdad|Liteo Pedregal|Spain|83|2026|WC
+4|Kalabhavan|09:00|An Evening Ballad / Mwnabili|Bishal Swargiary|India|93|2026|ICN
+4|Kalabhavan|11:10|Fruit Gathering / Thit-thee Khu|Aung Phyoe|Myanmar, Czechia, France|97|2026|ASN
+4|Kalabhavan|14:00|I Plant My Hand in the Garden|Boris Hadžija, Hoda Taheri|Germany, Serbia, USA|83|2026|WC
+4|Kalabhavan|18:00|Master Bantoo / Ustad Bantoo|Arsh Jain|India|126|2026|ICN
+4|Kalabhavan|20:45|The Miserable Mother / Die Miserable Mutter|Susanne Heinrich|Germany|82|2026|WC
+4|Kalabhavan|23:00|Ashes and Diamonds / Popiół i diament|Andrzej Wajda|Poland|103|1958|AW
+4|Tagore|10:00|Selvi|Sailesh Rathnakumar|India, Saudi Arabia|97|2026|IC
+4|Tagore|12:30|I am Mario / Soy Mario|Sharon Kleinberg|Mexico|98|2026|IC
+4|Tagore|15:00|Not A Cinema|Manu Viswambharan|India|97|2026|MCT
+4|Tagore|17:30|Gugu's World / Feito Pipa|Allan Deberton|Brazil|93|2026|IC
+4|Tagore|20:00|Embers / Wo Men Jin You Yi Ci De Ren Sheng|Aoqian Sun|China|114|2026|IC
+4|Tagore|25:00|Missing / Se busca|Kenya Marquez|Mexico|96|2026|NW
+4|New Screen 1|09:00|Special Friend|Wang Xiaofeng|China, Taiwan|100|2021|CF
+4|New Screen 1|11:10|Zogsool / Зогсоол|Byamba Sakhya|Mongolia, Germany|109|2026|WC
+4|New Screen 1|14:00|Elephants in the Fog|Abinash Bikram Shah|Nepal, Germany, Brazil, France, Norway|108|2026|WC
+4|New Screen 1|18:00|In a Whisper / À voix basse|Leyla Bouzid|France, Tunisia|113|2026|AT
+4|New Screen 1|20:30|Union County|Adam Meeks|USA, UK|97|2026|AIC
+4|New Screen 2|09:00|Jim Queen|Marco Nguyen, Nicolas Athané|France, Belgium|85|2026|KR
+4|New Screen 2|11:00|The Beloved / El ser querido|Rodrigo Sorogoyen|Spain, France|136|2026|WC
+4|New Screen 2|14:00|Off the Stage|Qiao Liang|China|123|2022|CF
+4|New Screen 2|18:00|Nowhere to Lay My Eyes|Hong Sang-soo|South Korea|72|2026|FW
+4|New Screen 2|20:30|A Long Winter|Andrew Haigh|UK, Canada|119|2026|WC
+4|New Screen 3|09:00|La La Falls|Alan King|Australia|86|2026|WC
+4|New Screen 3|11:05|9 / 9 Temples to Heaven|Sompot Chidgasornpongse|Thailand, Norway, France, Singapore, China|140|2026|ASN
+4|New Screen 3|14:00|If I Go Will They Miss Me|Walter Thompson-Hernandez|United States|95|2026|WC
+4|New Screen 3|18:00|The Garden We Dreamed / El jardín que soñamos|Joaquin del Paso|Mexico|102|2026|LAM
+4|New Screen 3|20:30|Home Stories / Etwas ganz Besonderes|Eva Trobisch|Germany|116|2026|SC
+4|Kripa Screen 1|09:00|Trace of Wind|Sharon Manuel Joy|India|81|2026|MCT
+4|Kripa Screen 1|11:00|A Man Of His Time / Notre salut|Emmanuel Marre|France, Belgium|155|2026|WC
+4|Kripa Screen 1|14:10|Urmi|Deba Prasad Behera|India|80|2026|ICN
+4|Kripa Screen 1|18:00|Queen at Sea|Lance Hammer|UK|121|2026|AIC
+4|Kripa Screen 1|20:40|Falling House / Moragheb|Mohsen Gharaei|Iran, USA, Germany|124|2026|WC
+4|Artech Screen 1|09:00|Body of Glass|Naemi Ada|France, Germany|90|2026|WC
+4|Artech Screen 1|11:05|Shame And Money|Visar Morina|Kosovo, Germany, Slovenia, North Macedonia, Albania, Belgium|129|2026|WC
+4|Artech Screen 1|14:00|Forever Your Maternal Animal|Valentina Maurel|Costa Rica, Belgium, France, Mexico|100|2026|WC
+4|Artech Screen 1|18:00|The Uncertainty Principle / Ekadesham|Don Palathara|India|121|2026|MCT
+4|Artech Screen 1|20:35|The Education of Jane Cumming|Sophie Heldman|Germany, Switzerland, UK|114|2026|SC
+4|Ajantha|09:00|Head to Head / Sar beh Sar|Ghasideh Golmakani|Iran, Germany|80|2026|WC
+4|Ajantha|11:00|The Idiot(s)|Małgorzata Szumowska & Michał Englert|Poland, Germany, UK|118|2026|WC
+4|Ajantha|14:00|Take Me Home|Liz Sargent|USA|91|2026|SC
+4|Ajantha|18:00|Krux|Ulrike Vahl|Poland, Germany|92|2026|WC
+4|Ajantha|20:30|Eko|Dinjith Ayyathan|India|128|2025|MCT
+4|Sree Padmanabha|09:00|Rose|Markus Schleinzer|Austria, Germany|94|2026|WC
+4|Sree Padmanabha|11:10|Hunter's Moon / Kaati Ri Raati|Ridham Janve|India, Germany|98|2026|ICN
+4|Sree Padmanabha|14:00|Pesar-Madar / Son-Mother|Mahnaz Mohammadi|Iran, Czech Republic|102|2019|CFF
+4|Sree Padmanabha|18:00|At Night|Beatrice Gibson|France, UK|87|2026|WC
+4|Sree Padmanabha|20:30|Language Of The Wind|Shimataver Igbawua|Nigeria|84|2026|AF
+4|Devipriya|09:00|Diane in the Loop / Un détour par Diane|Ann Sirot, Raphaël Balboni|Belgium, France|92|2026|WC
+4|Devipriya|11:10|Let Us Through, Dear Ancestors / Makikiraan po|Lav Diaz|Philippines|151|2026|WC
+4|Devipriya|14:20|Four Seasons in Java|Kamila Andini|Indonesia, Singapore, Philippines, Netherlands, Germany|110|2026|ASN
+4|Devipriya|18:00|Soumsoum, the Night of the Stars|Mahamat-Saleh Haroun|France, Chad|101|2026|AF
+4|Devipriya|20:30|A Good Little Soldier / Un bon petit soldat|Stéphane Brizé|France|102|2026|WC
+4|Aries Audi 1|09:00|People from the Road / Gente de la ruta|Lucas Koziarski|Argentina|68|2026|WC
+4|Aries Audi 1|11:00|The Guest / Gæsten|Mads Mengel|Denmark|99|2026|WC
+4|Aries Audi 1|14:00|The Ink Stained Hand and the Missing Thumb|Yashasvi Juyal|India, United States, Saudi Arabia|125|2026|ICN
+4|Aries Audi 1|18:00|Lovers in the Blue Night|Anuparna Roy|India, United States|107|2026|KS
+4|Aries Audi 1|20:30|Filipiñana|Rafael Manuel|Philippines, Singapore, UK, France, Netherlands|110|2026|ASN
+4|Aries Audi 4|09:00|The Bovine with the Curved Horns|Omar E. Ospina Giraldo|Colombia|80|2026|WC
+4|Aries Audi 4|11:00|The Huntress / La cazadora|Suzanne Andrews Correa|Mexico, USA|92|2026|SC
+4|Aries Audi 4|14:00|Wild, Wild East / Dziki, dziki wschód|Jan Holoubek|Poland|108|2026|WC
+4|Aries Audi 4|18:00|The Friend's House is Here|Hossein Keshavarz, Maryam Ataei|Iran, United States|97|2026|AIC
+4|Aries Audi 4|20:30|Supporting Role / Meorekhariskhovani roli|Ana Urushadze|Georgia, Estonia, Türkiye, Switzerland, USA|109|2026|WC
+4|Aries Audi 6|09:00|The Name of the Song / Sırtına Bir Şey Giy|Oğuz Anbarlı|Turkey|84|2026|WC
+4|Aries Audi 6|11:15|I Matter / Eu Contez|Alina Şerban|Romania, Germany, Belgium|100|2026|SC
+4|Aries Audi 6|14:00|Letters from an Inner Exile / Todo es cárcel|Eloy Enciso Cachafeiro|Spain|109|2026|WC
+4|Aries Audi 6|18:00|And Something Else / I Chto-to Escho|Taymuraz Gogaev|Russia|91|2026|WC
+4|Aries Audi 6|20:30|About an Intimate Matter|Sandeep Kumar Paul|India, United States, United Kingdom|95|2026|KS
+4|Artech Screen 3|09:00|Flies / Moscas|Fernando Eimbcke|Mexico|99|2026|WC
+4|Artech Screen 3|11:00|Chaogtu with Sarula / 白云之下|Wang Rui|China|110|2019|CF
+4|Artech Screen 3|14:00|A Day in the Life of Jo: Chapter Phaedra|Jacqueline Lentzou|Greece, Germany|89|2026|WC
+4|Artech Screen 3|18:00|Prosecution / Staatsschutz|Faraz Shariat|Germany|113|2026|WC
+4|Artech Screen 3|20:30|Gems / Жемчуг|Tina Barkalaya|Russia, India|93|2025|WC
+4|Artech Screen 4|09:00|Murders Too Close, Love Too Far|Manju Borah, Dan Wolman|India, Israel|86|2026|CFF
+4|Artech Screen 4|11:05|Like mother, like daughter / De Tal Palo|Ivan Ortiz|Puerto Rico|96|2025|LAM
+4|Artech Screen 4|14:00|Hadoum / Ivan|Ian de la Rosa|Spain, Germany, Belgium|100|2026|WC
+4|Artech Screen 4|18:00|Rehmat|Gurvinder Singh|India, France|157|2026|ICN
+4|Artech Screen 4|21:15|Not Gold / Ne Zoloto|Takhmina Miusse|Russia|64|2025|WC
+4|Artech Screen 4|23:30|3 Weeks After / 3 nedelje posle|Miroslav Terzić|Serbia, Bulgaria, Italy, Croatia, Luxembourg|94|2026|NW
+4|Nishagandhi|18:00|A Duck Tale|Arun Varghese|India|99|2026|MCT
+4|Nishagandhi|20:30|The Soul Whisperer / Chevittorma|Leo Thaddeus|India, Australia, France, Bangladesh|95|2026|IC
+4|Nishagandhi|26:00|Beyond the Clouds / 我本是高山|Zheng Dasheng, Yang Jin|China|131|2023|CF
+4|Kripa Screen 2|09:00|Children of the Monkey / I figli della scimmia|Tommaso Landucci|Italy|110|2026|WC
+4|Kripa Screen 2|14:00|Dorothy|Karthik Subbaraj|India|146|2026|KS
+4|Kripa Screen 2|20:30|Bitter Christmas / Amarga Navidad|Pedro Almodóvar|Spain|111|2026|RPA
+5|Kairali|09:00|The Diary of a Chambermaid|Radu Jude|France, Romania|94|2026|WC
+5|Kairali|11:15|Not A Cinema|Manu Viswambharan|India|97|2026|MCT
+5|Kairali|14:00|Aqui|Tiago Guedes|France, Portugal|203|2026|WC
+5|Kairali|18:00|Congo Boy|Rafiki Fariala|Central African Republic, DR Congo, France, Italy|91|2026|AF
+5|Kairali|20:30|Lovers in the Blue Night|Anuparna Roy|India, United States|107|2026|KS
+5|Kairali|23:00|Watashi no Shiranai Kodomotachi / Children Untold|Miwa Nishikawa|Japan|150|2026|WC
+5|Nila|07:00|Miss Mermaid|Pauline Brunner, Marion Verlé|Belgium, France|91|2026|SC
+5|Nila|12:30|Wolf and Sheep|Shahrbanoo Sadat|Denmark, Afghanistan, France, Sweden|86|2016|SOC
+5|Nila|15:00|No Good Men / Kabul Jan|Shahrbanoo Sadat|Germany, France, Norway, Denmark, Afghanistan|103|2026|SOC
+5|Nila|18:00|Not at Home|Shahrbanoo Sadat, Katja Adomeit|Denmark, Afghanistan, Germany|65|2014|SOC
+5|Nila|20:30|Master|Rezwan Shahriar Sumit|Bangladesh|126|2026|WC
+5|Nila|23:15|My Wife Cries / Meine Frau weint|Angela Schanelec|Germany, France|93|2026|SC
+5|Sree|09:00|A Duck Tale|Arun Varghese|India|99|2026|MCT
+5|Sree|11:00|The Birthday Party / Histoires de la nuit|Léa Mysius|France, Belgium|114|2026|SC
+5|Sree|15:00|The Silent Virgin / La virgen silenciosa|Xavi Sala|Mexico|127|2025|IC
+5|Sree|18:00|Members of the Problematic Family|R Gowtham|India|105|2026|IC
+5|Sree|20:30|Talk to Her / Hable con ella|Pedro Almodóvar|Spain|112|2002|RPA
+5|Sree|23:00|Love is the Monster / Amor es el monstruo|Neto Villalobos Brenes|Costa Rica, Peru, Panama, Chile, Mexico|95|2026|NW
+5|Kalabhavan|09:00|Balcanica|Nicola Sorcinelli|Italy, Serbia, Croatia|81|2026|WC
+5|Kalabhavan|11:00|Tomboy|Céline Sciamma|France|82|2011|CSR
+5|Kalabhavan|14:00|You Don't Belong Here / Nu e locul tău aici|Florin Şerban|Romania|154|2026|FW
+5|Kalabhavan|18:00|Yesterday the Eye Didn't Sleep|Rakan Mayasi|Belgium, Lebanon, Palestine, Qatar, Saudi Arabia|100|2026|AT
+5|Kalabhavan|20:30|Chronicles from the Siege|Abdallah Alkhatib|Algeria, France, Palestine|98|2026|AF
+5|Kalabhavan|23:00|A Lone Jamun Tree / Ottanjaavalmaram|Shruthi Sharanyam|India|100|2026|MCT
+5|Tagore|10:00|Ouroboros|Tatiana Lyutaeva|Uzbekistan, Kazakhstan, France|98|2026|IC
+5|Tagore|12:30|Silenced Nights|Lawrence Fajardo|Philippines, France, Taiwan|112|2026|IC
+5|Tagore|15:00|Spring / Vesna|Rostislav Kirpičenko|Lithuania, France, Estonia|93|2026|WC
+5|Tagore|17:45|Sweet Violence / Dulce Violencia|Jeremías Segovia|Uruguay, Argentina|93|2026|IC
+5|Tagore|20:15|Kallalan|Ajai Praseed|India|119|2026|MCT
+5|Tagore|23:00|Sidney Lumet's Birthday|Raul Geidarov|Russia|92|2025|WC
+5|New Screen 1|09:00|A New Dawn|Yoshitoshi Shinomiya|Japan, France|76|2026|KR
+5|New Screen 1|11:15|They Come out of Margo|Alexandros Voulgaris|Greece|91|2025|WC
+5|New Screen 1|14:00|Le Faux Soir|Michaël R. Roskam|France, Belgium|133|2026|WC
+5|New Screen 1|17:30|Time of Love / Nobat e Ashegh|Mohsen Makhmalbaf|Iran, Turkey|75|1991|MKF
+5|New Screen 1|20:30|The Soul Whisperer / Chevittorma|Leo Thaddeus|India, Australia, France, Bangladesh|95|2026|IC
+5|New Screen 1|26:00|The Violinist / La Violinista|Ervin Han, Raul Garcia|Singapore, Spain, United States|114|2026|KR
+5|New Screen 2|09:00|Iron Boy / Le Corset|Louis Clichy|France, Belgium|90|2026|KR
+5|New Screen 2|18:00|In My Father's Room / Muyou no hito|Maha Harada|Japan|109|2026|WC
+5|New Screen 2|20:30|Sheep in the Box|Hirokazu Kore-eda|Japan|126|2026|WC
+5|New Screen 3|09:00|Moths / Butterflies|Gelya Stankevich|Russia|79|2025|WC
+5|New Screen 3|12:00|Customary Bride / Murappennu|A Vincent|India|163|1965|PNR
+5|New Screen 3|17:30|The President|Mohsen Makhmalbaf|France, Georgia, Germany|118|2014|MKF
+5|New Screen 3|20:30|The Silence / Sokout|Mohsen Makhmalbaf|Iran, France|76|1998|MKF
+5|Kripa Screen 1|11:00|How To Divorce During The War|Andrius Blaževičius|Lithuania, Luxembourg, Ireland, Czechia|108|2026|WC
+5|Kripa Screen 1|14:00|All of a Sudden|Ryusuke Hamaguchi|Japan, France, Belgium, Germany|107|2026|WC
+5|Kripa Screen 1|18:00|Ashes / Ceniza en la Boca|Diego Luna|Mexico, Spain|98|2026|LAM
+5|Kripa Screen 1|20:30|Dorothy|Karthik Subbaraj|India|146|2026|KS
+5|Artech Screen 1|09:00|Double Freedom / La libertad doble|Lisandro Alonso|Chile, Argentina, Luxembourg, Germany, UK, USA|100|2026|LAM
+5|Artech Screen 1|11:15|The Days Off / Los Días Libres|Lucila Mariani|Argentina, Brazil, Mexico, France|84|2026|WC
+5|Artech Screen 1|14:00|Low Expectations / Lave Forventninger|Eivind Landsvik|Norway, Denmark|105|2026|WC
+5|Artech Screen 1|18:00|The Dog / La Perra|Dominga Sotomayor|Chile, Brazil|112|2026|WC
+5|Artech Screen 1|20:30|Coward|Lukas Dhont|Belgium, France, Netherlands|127|2026|WC
+5|Artech Screen 1|23:15|Bedford Park|Stephanie Ahn|USA, South Korea|121|2026|AIC
+5|Ajantha|09:00|Tied Hands / Yadaim Kshurot|Dan Wolman|Israel|87|2006|CFF
+5|Ajantha|11:15|On Edge / Cattiva strada|Davide Angiuli|Italy|96|2026|WC
+5|Ajantha|14:00|Minotaur / Minotaure|Andrey Zvyagintsev|France, Latvia, USA, Switzerland, Germany|106|2026|FW
+5|Ajantha|18:00|Ghost Song / Geister|Fatih Akin|Germany|105|2026|WC
+5|Ajantha|20:30|Bucking Fastard|Werner Herzog|USA, Ireland|109|2026|WC
+5|Sree Padmanabha|09:00|The General|Buster Keaton|USA|78|1926|CEN
+5|Sree Padmanabha|11:00|Falling House / Moragheb|Mohsen Gharaei|Iran, USA, Germany|124|2026|WC
+5|Sree Padmanabha|18:00|Djam|Tony Gatlif|France, Greece, Turkey|97|2017|HOM
+5|Sree Padmanabha|20:30|Roya|Mahnaz Mohammadi|Germany, Czech Republic, Luxembourg, Iran|100|2026|CFF
+5|Sree Padmanabha|23:00|My Son, My Precious / Imagi Ningthem|Aribam Syam Sharma|India|110|1981|HOM
+5|Devipriya|09:00|Parallel Tales / Histoires Parallèles|Asghar Farhadi|France, Belgium, Italy, USA, Saudi Arabia|139|2026|WC
+5|Devipriya|14:00|Gabbeh|Mohsen Makhmalbaf|Iran, France|75|1996|MKF
+5|Devipriya|18:00|Dune|David Lynch|USA|136|1984|HOM
+5|Devipriya|21:00|No Paradise If You Are Killed by a Woman|Halkawt Mustafa|Norway, Iraq, UAE, Sweden|107|2026|WC
+5|Devipriya|23:30|Girlsblade|Olga Pankratova|Russia|110|2026|WC
+5|Aries Audi 1|09:00|I Rarely Wake Up Dreaming|Isabelle Stever|Germany, Ukraine|100|2026|WC
+5|Aries Audi 1|11:15|Slumber / Khab|Mani Moghaddam|Iran|106|2026|IC
+5|Aries Audi 1|14:00|Leftover|Salim Ahamed|India|121|2026|MCT
+5|Aries Audi 1|17:45|Salvation / Kurtuluş|Emin Alper|Turkey, France, Netherlands, Greece, Sweden, Saudi Arabia|120|2026|FW
+5|Aries Audi 1|20:30|Nina Roza|Geneviève Dulude-De Celles|Canada, Bulgaria, Italy, Belgium|103|2026|FW
+5|Aries Audi 1|23:00|Demons|Natalka Vorozhbyt|Ukraine, Poland|110|2026|WC
+5|Aries Audi 4|09:00|The Mainland / Bolshaya zemlya|Yuliya Trofimova|Russia|91|2025|WC
+5|Aries Audi 4|11:15|A Place to Heal|Cédric Kahn|France|104|2026|WC
+5|Aries Audi 4|14:00|The World Before|Yoon Dan-bi|Republic of Korea|115|2026|WC
+5|Aries Audi 4|18:00|The Bad Son / El mal hijo|Jaime Lorente|Spain|106|2026|WC
+5|Aries Audi 4|20:30|Oca|Karla Badillo|Mexico, Argentina|109|2025|SC
+5|Aries Audi 4|23:00|The Headless Woman / La mujer sin cabeza|Lucrecia Martel|Argentina, Spain, France, Italy|87|2008|SC
+5|Aries Audi 6|09:00|The Idiot(s)|Małgorzata Szumowska & Michał Englert|Poland, Germany, UK|118|2026|WC
+5|Aries Audi 6|14:00|Thirteen in Gaza / Ghaza 13|Hosam Abu Dan|State of Palestine|77|2026|WC
+5|Aries Audi 6|18:00|The River Train / El tren fluvial|Lorenzo Ferro, Lucas A. Vignale|Argentina|75|2026|LAM
+5|Aries Audi 6|20:30|Everytime|Sandra Wollner|Austria, Germany|124|2026|FW
+5|Aries Audi 6|23:30|The Fox King / Semusim Lara|Woo Ming Jin|Malaysia, Indonesia|94|2025|ASN
+5|Artech Screen 3|09:00|Judas / Habsora al pi Yehuda|Dan Wolman|Israel|82|2022|CFF
+5|Artech Screen 3|11:00|Growth of the Soil / Markens grøde|Hans Petter Moland|Norway|159|2026|WC
+5|Artech Screen 3|14:15|Children of the Monkey / I figli della scimmia|Tommaso Landucci|Italy|110|2026|WC
+5|Artech Screen 3|18:00|Fjord|Cristian Mungiu|Romania, Norway, France, Finland, Denmark, Sweden, USA|146|2026|FW
+5|Artech Screen 3|23:00|The Samurai and the Prisoner|Kiyoshi Kurosawa|Japan|147|2026|WC
+5|Artech Screen 4|09:00|The Black Ball / La bola negra|Javier Calvo, Javier Ambrossi|Spain, France|159|2026|FW
+5|Artech Screen 4|14:00|Whispers of Shadows / Nashon Pikna|Romi Meitei|India|96|2026|ICN
+5|Artech Screen 4|18:00|The Meltdown / El Deshielo|Manuela Martelli|Chile, Mexico, Spain, USA|110|2026|WC
+5|Artech Screen 4|20:30|Safe Exit|Mohammed Hammad|Egypt, Libya, Tunisia, Qatar, Germany|113|2026|AT
+5|Artech Screen 4|26:00|Sukho Island / Ostrov Sukho|Svetlana Fedina|Russia|103|2026|WC
+5|Nishagandhi|18:00|People's Child / Bache Mardom|Mahmoud Karimi|Iran|117|2025|IC
+5|Nishagandhi|21:00|My North|Yulia Krylova|Russia|106|2025|WC
+5|Nishagandhi|23:30|Girlhood / Bande de filles|Céline Sciamma|France|112|2014|CSR
+5|Kripa Screen 2|09:00|The Man Who Came with the Snow|Mohsen Makhmalbaf, Marziyeh Meshkiny|Iran, France|75|2009|MKF
+5|Kripa Screen 2|11:00|Black Money for White Nights|Petar Valchanov, Kristina Grozeva|Bulgaria, Greece|95|2026|WC
+5|Kripa Screen 2|14:00|A Bit of Light / Kami nour|Ali Asgari|Iran, Switzerland, Italy, Canada, Türkiye|100|2026|WC
+5|Kripa Screen 2|18:00|Visitation / Heimsuchung|Volker Schlöndorff|Germany|118|2026|WC
+5|Kripa Screen 2|20:45|The Age of Goodbyes|Edmund Yeo|Taiwan, Malaysia|142|2026|WC
+6|Kairali|07:00|You Don't Belong Here / Nu e locul tău aici|Florin Şerban|Romania|154|2026|FW
+6|Kairali|11:00|A Good Little Soldier / Un bon petit soldat|Stéphane Brizé|France|102|2026|WC
+6|Kairali|14:00|Birds in the Dark|Shashank Walia|India|142|2026|KS
+6|Kairali|18:00|Kallalan|Ajai Praseed|India|119|2026|MCT
+6|Kairali|21:00|Chronicles from the Siege|Abdallah Alkhatib|Algeria, France, Palestine|98|2026|AF
+6|Kairali|26:00|On Edge / Cattiva strada|Davide Angiuli|Italy|96|2026|WC
+6|Nila|07:00|I Plant My Hand in the Garden|Boris Hadžija, Hoda Taheri|Germany, Serbia, USA|83|2026|WC
+6|Nila|18:00|The Dog / La Perra|Dominga Sotomayor|Chile, Brazil|112|2026|WC
+6|Nila|21:00|The Dreamed Adventure / Das geträumte Abenteuer|Valeska Grisebach|Germany, France, Bulgaria, Austria|164|2026|SC
+6|Nila|26:00|Roya|Mahnaz Mohammadi|Germany, Czech Republic, Luxembourg, Iran|100|2026|CFF
+6|Sree|08:45|I am Mario / Soy Mario|Sharon Kleinberg|Mexico|98|2026|IC
+6|Sree|11:00|Watashi no Shiranai Kodomotachi / Children Untold|Miwa Nishikawa|Japan|150|2026|WC
+6|Sree|14:15|Forever Your Maternal Animal|Valentina Maurel|Costa Rica, Belgium, France, Mexico|100|2026|WC
+6|Sree|18:00|The Guest / Gæsten|Mads Mengel|Denmark|99|2026|WC
+6|Sree|20:30|Time of Love / Nobat e Ashegh|Mohsen Makhmalbaf|Iran, Turkey|75|1991|MKF
+6|Sree|23:00|Girlhood / Bande de filles|Céline Sciamma|France|112|2014|CSR
+6|Kalabhavan|09:00|The Diary of a Chambermaid|Radu Jude|France, Romania|94|2026|WC
+6|Kalabhavan|11:15|Eko|Dinjith Ayyathan|India|128|2025|MCT
+6|Kalabhavan|14:00|No Paradise If You Are Killed by a Woman|Halkawt Mustafa|Norway, Iraq, UAE, Sweden|107|2026|WC
+6|Kalabhavan|17:30|Talk to Her / Hable con ella|Pedro Almodóvar|Spain|112|2002|RPA
+6|Kalabhavan|20:00|Bonolata Sen|Masud Hasan Ujjal|Bangladesh|120|2026|IC
+6|Kalabhavan|23:00|Master Bantoo / Ustad Bantoo|Arsh Jain|India|126|2026|ICN
+6|Tagore|10:00|Mosco|Nainan Anto|India|73|2026|MCT
+6|Tagore|12:30|Rivo Rukiyah|Jaachii|India|90|2026|MCT
+6|Tagore|15:00|Domestic Circus|Ajmal Hamsa|India|93|2026|MCT
+6|Tagore|18:00|Gugu's World / Feito Pipa|Allan Deberton|Brazil|93|2026|IC
+6|Tagore|20:30|Spring / Vesna|Rostislav Kirpičenko|Lithuania, France, Estonia|93|2026|WC
+6|New Screen 1|09:00|Sidney Lumet's Birthday|Raul Geidarov|Russia|92|2025|WC
+6|New Screen 1|11:15|Bucking Fastard|Werner Herzog|USA, Ireland|109|2026|WC
+6|New Screen 1|14:00|Parallel Tales / Histoires Parallèles|Asghar Farhadi|France, Belgium, Italy, USA, Saudi Arabia|139|2026|WC
+6|New Screen 1|18:00|Embers / Wo Men Jin You Yi Ci De Ren Sheng|Aoqian Sun|China|114|2026|IC
+6|New Screen 1|20:30|Selvi|Sailesh Rathnakumar|India, Saudi Arabia|97|2026|IC
+6|New Screen 2|09:00|Stray Dogs|Marziyeh Meshkiny|Afghanistan, France, Iran|93|2004|JF
+6|New Screen 2|11:00|Demons|Natalka Vorozhbyt|Ukraine, Poland|110|2026|WC
+6|New Screen 2|14:00|Girlsblade|Olga Pankratova|Russia|110|2026|WC
+6|New Screen 2|17:30|A Million Yard Stare|Ravi Gautam|Germany, Ukraine|93|2025|WC
+6|New Screen 2|20:30|Hold Onto Me / Κράτα Με|Myrsini Aristidou|Cyprus, Denmark, USA, Greece|102|2026|WC
+6|New Screen 3|09:00|Metro Paramo|Shinos Rahman, Sajas Rahman|India|84|2025|MCT
+6|New Screen 3|11:15|Soumsoum, the Night of the Stars|Mahamat-Saleh Haroun|France, Chad|101|2026|AF
+6|New Screen 3|14:00|Coward|Lukas Dhont|Belgium, France, Netherlands|127|2026|WC
+6|New Screen 3|17:30|The Silence / Sokout|Mohsen Makhmalbaf|Iran, France|76|1998|MKF
+6|New Screen 3|20:30|Elephants in the Fog|Abinash Bikram Shah|Nepal, Germany, Brazil, France, Norway|108|2026|WC
+6|Kripa Screen 1|09:00|Gabbeh|Mohsen Makhmalbaf|Iran, France|75|1996|MKF
+6|Kripa Screen 1|11:00|A New Dawn|Yoshitoshi Shinomiya|Japan, France|76|2026|KR
+6|Kripa Screen 1|14:00|Strawberries / La más dulce|Laila Marrakchi|France, Morocco, Spain, Belgium|101|2026|AT
+6|Kripa Screen 1|18:00|The Ink Stained Hand and the Missing Thumb|Yashasvi Juyal|India, United States, Saudi Arabia|125|2026|ICN
+6|Kripa Screen 1|20:45|The Meltdown / El Deshielo|Manuela Martelli|Chile, Mexico, Spain, USA|110|2026|WC
+6|Artech Screen 1|09:00|The Mainland / Bolshaya zemlya|Yuliya Trofimova|Russia|91|2025|WC
+6|Artech Screen 1|11:00|Our Share of Sand|Shalini Adnani|India, UK, Greece|95|2026|KS
+6|Artech Screen 1|14:00|Balcanica|Nicola Sorcinelli|Italy, Serbia, Croatia|81|2026|WC
+6|Artech Screen 1|17:45|People's Child / Bache Mardom|Mahmoud Karimi|Iran|117|2025|IC
+6|Artech Screen 1|20:30|Nina Roza|Geneviève Dulude-De Celles|Canada, Bulgaria, Italy, Belgium|103|2026|FW
+6|Ajantha|09:00|Moths / Butterflies|Gelya Stankevich|Russia|79|2025|WC
+6|Ajantha|11:00|The Black Ball / La bola negra|Javier Calvo, Javier Ambrossi|Spain, France|159|2026|FW
+6|Ajantha|14:15|And Something Else / I Chto-to Escho|Taymuraz Gogaev|Russia|91|2026|WC
+6|Ajantha|17:30|Titanic Ocean|Konstantina Kotzamani|Spain, France, Greece, Japan, Romania, Germany, Netherlands|130|2026|WC
+6|Ajantha|20:30|Parwareshgah / The Orphanage|Shahrbanoo Sadat|Denmark, Germany, France, Luxembourg, Afghanistan, Qatar|90|2019|SOC
+6|Sree Padmanabha|09:00|Iron Boy / Le Corset|Louis Clichy|France, Belgium|90|2026|KR
+6|Sree Padmanabha|11:15|Two-Legged Horse|Samira Makhmalbaf|Iran, France|101|2008|MKF
+6|Sree Padmanabha|14:00|The President|Mohsen Makhmalbaf|France, Georgia, Germany|118|2014|MKF
+6|Sree Padmanabha|17:30|Master|Rezwan Shahriar Sumit|Bangladesh|126|2026|WC
+6|Sree Padmanabha|20:30|A Day in the Life of Jo: Chapter Phaedra|Jacqueline Lentzou|Greece, Germany|89|2026|WC
+6|Sree Padmanabha|23:00|Sukho Island / Ostrov Sukho|Svetlana Fedina|Russia|103|2026|WC
+6|Devipriya|09:00|They Come out of Margo|Alexandros Voulgaris|Greece|91|2025|WC
+6|Devipriya|11:15|A Journey on Foot / Padayaatra|Adoor Gopalakrishnan|India|114|2026|IC
+6|Devipriya|14:00|Fragility. Little Taleteller|Ksenia Zueva|Russia|149|2025|WC
+6|Devipriya|18:00|Gems / Жемчуг|Tina Barkalaya|Russia, India|93|2025|WC
+6|Devipriya|20:30|Flies / Moscas|Fernando Eimbcke|Mexico|99|2026|WC
+6|Devipriya|23:00|All of a Sudden|Ryusuke Hamaguchi|Japan, France, Belgium, Germany|107|2026|WC
+6|Aries Audi 1|09:00|Urmi|Deba Prasad Behera|India|80|2026|ICN
+6|Aries Audi 1|11:00|Fjord|Cristian Mungiu|Romania, Norway, France, Finland, Denmark, Sweden, USA|146|2026|FW
+6|Aries Audi 1|14:15|People from the Road / Gente de la ruta|Lucas Koziarski|Argentina|68|2026|WC
+6|Aries Audi 1|17:30|A Long Winter|Andrew Haigh|UK, Canada|119|2026|WC
+6|Aries Audi 1|20:15|Hearing|Lê Bảo|Vietnam, Singapore, Norway, France, Indonesia|128|2026|WC
+6|Aries Audi 1|23:00|Tomboy|Céline Sciamma|France|82|2011|CSR
+6|Aries Audi 1|23:00|Love is the Monster / Amor es el monstruo|Neto Villalobos Brenes|Costa Rica, Peru, Panama, Chile, Mexico|95|2026|NW
+6|Aries Audi 4|09:00|The Miserable Mother / Die Miserable Mutter|Susanne Heinrich|Germany|82|2026|WC
+6|Aries Audi 4|11:00|Heysel 85|Teodora Ana Mihai|Belgium, Netherlands, Germany, Romania|92|2026|WC
+6|Aries Audi 4|14:00|Ghost Song / Geister|Fatih Akin|Germany|105|2026|WC
+6|Aries Audi 4|18:00|About an Intimate Matter|Sandeep Kumar Paul|India, United States, United Kingdom|95|2026|KS
+6|Aries Audi 4|20:30|Staubwelt|Sawandi Groskind|Finland, Sweden|76|2026|WC
+6|Aries Audi 4|23:00|Thirteen in Gaza / Ghaza 13|Hosam Abu Dan|State of Palestine|77|2026|WC
+6|Aries Audi 6|09:00|Krux|Ulrike Vahl|Poland, Germany|92|2026|WC
+6|Aries Audi 6|11:15|Silenced Nights|Lawrence Fajardo|Philippines, France, Taiwan|112|2026|IC
+6|Aries Audi 6|14:00|Prosecution / Staatsschutz|Faraz Shariat|Germany|113|2026|WC
+6|Aries Audi 6|17:30|I Rarely Wake Up Dreaming|Isabelle Stever|Germany, Ukraine|100|2026|WC
+6|Aries Audi 6|20:30|Off the Stage|Qiao Liang|China|123|2022|CF
+6|Aries Audi 6|23:30|The Violinist / La Violinista|Ervin Han, Raul Garcia|Singapore, Spain, United States|114|2026|KR
+6|Artech Screen 3|09:00|Moonfish|Daniel Zvereff|USA, Italy|89|2026|KR
+6|Artech Screen 3|11:15|Sheep in the Box|Hirokazu Kore-eda|Japan|126|2026|WC
+6|Artech Screen 3|14:00|Petty Thieves / Sitni lopovi|Mate Ugrin|Croatia, Germany, France, Serbia|110|2026|WC
+6|Artech Screen 3|18:00|Sad Girlz / Chicas tristes|Fernanda Tovar|Mexico, Spain, France|90|2026|FW
+6|Artech Screen 3|20:30|Diane in the Loop / Un détour par Diane|Ann Sirot, Raphaël Balboni|Belgium, France|92|2026|WC
+6|Artech Screen 3|23:00|Bonolata Sen|Masud Hasan Ujjal|Bangladesh|120|2026|IC
+6|Artech Screen 4|09:00|Aqui|Tiago Guedes|France, Portugal|203|2026|WC
+6|Artech Screen 4|14:00|Hope|Na Hong-jin|South Korea|157|2026|WC
+6|Artech Screen 4|18:00|Body of Glass|Naemi Ada|France, Germany|90|2026|WC
+6|Artech Screen 4|20:30|Growth of the Soil / Markens grøde|Hans Petter Moland|Norway|159|2026|WC
+6|Artech Screen 4|25:00|Rivo Rukiyah|Jaachii|India|90|2026|MCT
+6|Nishagandhi|18:00|Complaint No. 713317|Yasser Shafiey|Egypt|80|2025|WC
+6|Nishagandhi|21:00|Nebula|Mithun Narayan|India|110|2026|CD
+6|Nishagandhi|23:30|House of the Wind / La Maison du vent|Auguste Bernard Kouemo Yanghu|Cameroon, Benin, France, Belgium|102|2026|AF
+6|Nishagandhi|26:00|Furies|Rami Kodeih|Lebanon, Brazil|134|2026|AT
+6|Kripa Screen 2|09:00|Black Money for White Nights|Petar Valchanov, Kristina Grozeva|Bulgaria, Greece|95|2026|WC
+6|Kripa Screen 2|11:15|My North|Yulia Krylova|Russia|106|2025|WC
+6|Kripa Screen 2|14:00|Minotaur / Minotaure|Andrey Zvyagintsev|France, Latvia, USA, Switzerland, Germany|106|2026|FW
+6|Kripa Screen 2|18:00|A Bit of Light / Kami nour|Ali Asgari|Iran, Switzerland, Italy, Canada, Türkiye|100|2026|WC
+6|Kripa Screen 2|20:30|Yesterday the Eye Didn't Sleep|Rakan Mayasi|Belgium, Lebanon, Palestine, Qatar, Saudi Arabia|100|2026|AT
+7|Kairali|09:00|If I Go Will They Miss Me|Walter Thompson-Hernandez|United States|95|2026|WC
+7|Kairali|11:15|A Lone Jamun Tree / Ottanjaavalmaram|Shruthi Sharanyam|India|100|2026|MCT
+7|Kairali|14:00|Shame And Money|Visar Morina|Kosovo, Germany, Slovenia, North Macedonia, Albania, Belgium|129|2026|WC
+7|Kairali|18:00|A Journey on Foot / Padayaatra|Adoor Gopalakrishnan|India|114|2026|IC
+7|Kairali|21:00|The Promised Land / Ziemia obiecana|Andrzej Wajda|Poland|179|1975|AW
+7|Kairali|25:00|Demons|Natalka Vorozhbyt|Ukraine, Poland|110|2026|WC
+7|Nila|07:00|Thirteen in Gaza / Ghaza 13|Hosam Abu Dan|State of Palestine|77|2026|WC
+7|Nila|18:00|A Million Yard Stare|Ravi Gautam|Germany, Ukraine|93|2025|WC
+7|Nila|20:30|They Come out of Margo|Alexandros Voulgaris|Greece|91|2025|WC
+7|Nila|23:00|Rivo Rukiyah|Jaachii|India|90|2026|MCT
+7|Nila|25:00|Bucking Fastard|Werner Herzog|USA, Ireland|109|2026|WC
+7|Sree|09:00|The Headless Woman / La mujer sin cabeza|Lucrecia Martel|Argentina, Spain, France, Italy|87|2008|SC
+7|Sree|11:15|Domestic Circus|Ajmal Hamsa|India|93|2026|MCT
+7|Sree|14:00|Watashi no Shiranai Kodomotachi / Children Untold|Miwa Nishikawa|Japan|150|2026|WC
+7|Sree|18:00|Our Share of Sand|Shalini Adnani|India, UK, Greece|95|2026|KS
+7|Sree|20:30|Man of Marble / Człowiek z marmuru|Andrzej Wajda|Poland|153|1977|AW
+7|Sree|23:00|Sweet Violence / Dulce Violencia|Jeremías Segovia|Uruguay, Argentina|93|2026|IC
+7|Kalabhavan|09:00|The Mainland / Bolshaya zemlya|Yuliya Trofimova|Russia|91|2025|WC
+7|Kalabhavan|12:15|Leftover|Salim Ahamed|India|121|2026|MCT
+7|Kalabhavan|15:00|Everytime|Sandra Wollner|Austria, Germany|124|2026|FW
+7|Kalabhavan|18:00|Slumber / Khab|Mani Moghaddam|Iran|106|2026|IC
+7|Kalabhavan|20:30|No Paradise If You Are Killed by a Woman|Halkawt Mustafa|Norway, Iraq, UAE, Sweden|107|2026|WC
+7|Kalabhavan|23:00|The Dog / La Perra|Dominga Sotomayor|Chile, Brazil|112|2026|WC
+7|Tagore|10:00|Not A Cinema|Manu Viswambharan|India|97|2026|MCT
+7|Tagore|11:15|Sheep in the Box|Hirokazu Kore-eda|Japan|126|2026|WC
+7|Tagore|14:00|Fragility. Little Taleteller|Ksenia Zueva|Russia|149|2025|WC
+7|Tagore|17:45|Wild, Wild East / Dziki, dziki wschód|Jan Holoubek|Poland|108|2026|WC
+7|Tagore|20:15|Ghost in the Cell / Hantu dalam Sel|Joko Anwar|Indonesia, South Korea|106|2026|HF
+7|Tagore|23:15|Minotaur / Minotaure|Andrey Zvyagintsev|France, Latvia, USA, Switzerland, Germany|106|2026|FW
+7|Kripa Screen 1|09:00|Ouroboros|Tatiana Lyutaeva|Uzbekistan, Kazakhstan, France|98|2026|IC
+7|Kripa Screen 1|11:00|Parallel Tales / Histoires Parallèles|Asghar Farhadi|France, Belgium, Italy, USA, Saudi Arabia|139|2026|WC
+7|Kripa Screen 1|14:00|Lovers in the Blue Night|Anuparna Roy|India, United States|107|2026|KS
+7|Kripa Screen 1|18:00|Hunter's Moon / Kaati Ri Raati|Ridham Janve|India, Germany|98|2026|ICN
+7|Kripa Screen 1|20:15|The Age of Goodbyes|Edmund Yeo|Taiwan, Malaysia|142|2026|WC
+7|Kripa Screen 1|23:15|All of a Sudden|Ryusuke Hamaguchi|Japan, France, Belgium, Germany|107|2026|WC
+7|Ajantha|09:00|Mosco|Nainan Anto|India|73|2026|MCT
+7|Ajantha|11:15|The Bad Son / El mal hijo|Jaime Lorente|Spain|106|2026|WC
+7|Ajantha|14:00|Growth of the Soil / Markens grøde|Hans Petter Moland|Norway|159|2026|WC
+7|Ajantha|18:00|Angh|Theja Rio|India|104|2026|KS
+7|Ajantha|20:30|The Ink Stained Hand and the Missing Thumb|Yashasvi Juyal|India, United States, Saudi Arabia|125|2026|ICN
+7|Ajantha|26:00|The Samurai and the Prisoner|Kiyoshi Kurosawa|Japan|147|2026|WC
+7|Devipriya|09:00|Balcanica|Nicola Sorcinelli|Italy, Serbia, Croatia|81|2026|WC
+7|Devipriya|11:15|A Fading Man / Der Verlorene Mann|Wolf Reinhart|Germany|100|2026|WC
+7|Devipriya|14:00|The Black Ball / La bola negra|Javier Calvo, Javier Ambrossi|Spain, France|159|2026|FW
+7|Devipriya|18:00|Shame And Money|Visar Morina|Kosovo, Germany, Slovenia, North Macedonia, Albania, Belgium|129|2026|WC
+7|Devipriya|20:30|The Beloved / El ser querido|Rodrigo Sorogoyen|Spain, France|136|2026|WC
+7|Devipriya|23:30|Spring / Vesna|Rostislav Kirpičenko|Lithuania, France, Estonia|93|2026|WC
+7|Aries Audi 4|09:00|The Fox King / Semusim Lara|Woo Ming Jin|Malaysia, Indonesia|94|2025|ASN
+7|Aries Audi 4|11:15|Low Expectations / Lave Forventninger|Eivind Landsvik|Norway, Denmark|105|2026|WC
+7|Aries Audi 4|14:00|Salvation / Kurtuluş|Emin Alper|Turkey, France, Netherlands, Greece, Sweden, Saudi Arabia|120|2026|FW
+7|Aries Audi 4|18:00|House of the Wind / La Maison du vent|Auguste Bernard Kouemo Yanghu|Cameroon, Benin, France, Belgium|102|2026|AF
+7|Aries Audi 4|20:30|The Silent Virgin / La virgen silenciosa|Xavi Sala|Mexico|127|2025|IC
+7|Aries Audi 4|23:15|The Meltdown / El Deshielo|Manuela Martelli|Chile, Mexico, Spain, USA|110|2026|WC
+7|Aries Audi 6|09:00|Miss Mermaid|Pauline Brunner, Marion Verlé|Belgium, France|91|2026|SC
+7|Aries Audi 6|11:15|Members of the Problematic Family|R Gowtham|India|105|2026|IC
+7|Aries Audi 6|14:00|Angh|Theja Rio|India|104|2026|KS
+7|Aries Audi 6|18:00|A Place to Heal|Cédric Kahn|France|104|2026|WC
+7|Aries Audi 6|20:30|Silenced Nights|Lawrence Fajardo|Philippines, France, Taiwan|112|2026|IC
+7|Aries Audi 6|23:00|Sukho Island / Ostrov Sukho|Svetlana Fedina|Russia|103|2026|WC
+7|Artech Screen 3|09:00|My Wife Cries / Meine Frau weint|Angela Schanelec|Germany, France|93|2026|SC
+7|Artech Screen 3|11:00|Bedford Park|Stephanie Ahn|USA, South Korea|121|2026|AIC
+7|Artech Screen 3|14:00|Letters from an Inner Exile / Todo es cárcel|Eloy Enciso Cachafeiro|Spain|109|2026|WC
+7|Artech Screen 3|17:45|Bonolata Sen|Masud Hasan Ujjal|Bangladesh|120|2026|IC
+7|Artech Screen 3|20:30|The Uncertainty Principle / Ekadesham|Don Palathara|India|121|2026|MCT
+7|Artech Screen 3|23:30|My North|Yulia Krylova|Russia|106|2025|WC
+7|Artech Screen 2|09:00|Halima|Yassine El Idrissi|Morocco|85|2026|WC
+7|Artech Screen 2|11:15|On Edge / Cattiva strada|Davide Angiuli|Italy|96|2026|WC
+7|Artech Screen 2|14:00|All About My Mother / Todo sobre mi madre|Pedro Almodóvar|Spain, France|101|1999|RPA
+7|Artech Screen 2|18:00|Nowhere to Lay My Eyes|Hong Sang-soo|South Korea|72|2026|FW
+7|Artech Screen 2|20:30|Visitation / Heimsuchung|Volker Schlöndorff|Germany|118|2026|WC
+7|Artech Screen 2|23:30|The Violinist / La Violinista|Ervin Han, Raul Garcia|Singapore, Spain, United States|114|2026|KR
+7|Artech Screen 1|09:00|Chronicles from the Siege|Abdallah Alkhatib|Algeria, France, Palestine|98|2026|AF
+7|Artech Screen 1|11:00|Lady|Olive Nwosu|UK, Nigeria, USA|93|2026|AF
+7|Artech Screen 1|14:00|Black Money for White Nights|Petar Valchanov, Kristina Grozeva|Bulgaria, Greece|95|2026|WC
+7|Artech Screen 1|17:30|Last Dive / Takdir Terakhir|Wendy Wong|Malaysia|85|2026|SS
+7|Artech Screen 1|20:45|Special Friend|Wang Xiaofeng|China, Taiwan|100|2021|CF
+7|Artech Screen 1|26:00|Moths / Butterflies|Gelya Stankevich|Russia|79|2025|WC
+7|Nishagandhi|18:00|Fatherland / Ojczyzna|Paweł Pawlikowski|France, Germany, Poland, Italy, UK|82|2026|FW
+7|Nishagandhi|21:00|Nina Roza|Geneviève Dulude-De Celles|Canada, Bulgaria, Italy, Belgium|103|2026|FW
+7|Nishagandhi|23:30|The Birthday Party / Histoires de la nuit|Léa Mysius|France, Belgium|114|2026|SC
+7|Nishagandhi|26:15|Furies|Rami Kodeih|Lebanon, Brazil|134|2026|AT
+8|Kairali|07:00|Mosco|Nainan Anto|India|73|2026|MCT
+8|Kairali|09:30|Gugu's World / Feito Pipa|Allan Deberton|Brazil|93|2026|IC
+8|Kairali|11:45|Our Share of Sand|Shalini Adnani|India, UK, Greece|95|2026|KS
+8|Kairali|14:00|Embers / Wo Men Jin You Yi Ci De Ren Sheng|Aoqian Sun|China|114|2026|IC
+8|Nila|07:00|The Diary of a Chambermaid|Radu Jude|France, Romania|94|2026|WC
+8|Nila|09:45|Selvi|Sailesh Rathnakumar|India, Saudi Arabia|97|2026|IC
+8|Nila|12:00|Sweet Violence / Dulce Violencia|Jeremías Segovia|Uruguay, Argentina|93|2026|IC
+8|Nila|14:15|Ouroboros|Tatiana Lyutaeva|Uzbekistan, Kazakhstan, France|98|2026|IC
+8|Sree|09:00|Ghost Song / Geister|Fatih Akin|Germany|105|2026|WC
+8|Sree|11:30|Girlsblade|Olga Pankratova|Russia|110|2026|WC
+8|Sree|14:00|Fragility. Little Taleteller|Ksenia Zueva|Russia|149|2025|WC
+8|Kalabhavan|09:45|Sidney Lumet's Birthday|Raul Geidarov|Russia|92|2025|WC
+8|Kalabhavan|12:00|I am Mario / Soy Mario|Sharon Kleinberg|Mexico|98|2026|IC
+8|Kalabhavan|14:15|The Silent Virgin / La virgen silenciosa|Xavi Sala|Mexico|127|2025|IC
+8|Tagore|09:45|Kallalan|Ajai Praseed|India|119|2026|MCT
+8|Tagore|12:30|Angh|Theja Rio|India|104|2026|KS
+8|Tagore|15:00|Domestic Circus|Ajmal Hamsa|India|93|2026|MCT
+8|Nishagandhi|18:00|Closing Ceremony & Award Winning Film|IFFK Jury|International|120|2026|FW`;
+
+const VEN = [
+  ["Kairali","Thampanoor – Aristo Junction complex"],
+  ["Sree","Thampanoor – Aristo Junction complex"],
+  ["Nila","Thampanoor – Aristo Junction complex"],
+  ["New Screen 1","New Theatre, Thampanoor"],
+  ["New Screen 2","New Theatre, Thampanoor"],
+  ["New Screen 3","New Theatre, Thampanoor"],
+  ["Kripa Screen 1","Kripa, Thampanoor"],
+  ["Kripa Screen 2","Kripa, Thampanoor"],
+  ["Aries Audi 1","Ariesplex, Thampanoor"],
+  ["Aries Audi 4","Ariesplex, Thampanoor"],
+  ["Aries Audi 6","Ariesplex, Thampanoor"],
+  ["Nishagandhi","Kanakakkunnu Palace grounds"],
+  ["Tagore","Vellayambalam–Vazhuthacaud Road"],
+  ["Kalabhavan","Women's College Road"],
+  ["Ajantha","Power House Road, East Fort"],
+  ["Sree Padmanabha","East Fort (same complex as Devipriya)"],
+  ["Devipriya","East Fort (same complex as Sree Padmanabha)"],
+  ["Artech Screen 1","Artech Cinemas, Vanchiyoor"],
+  ["Artech Screen 2","Artech Cinemas, Vanchiyoor"],
+  ["Artech Screen 3","Artech Cinemas, Vanchiyoor"],
+  ["Artech Screen 4","Artech Cinemas, Vanchiyoor"]
+];
+
+const SEC_PALETTE = {
+  IC: "linear-gradient(135deg, #D97706, #92400E)",
+  MCT: "linear-gradient(135deg, #059669, #065F46)",
+  ICN: "linear-gradient(135deg, #EA580C, #9A3412)",
+  WC: "linear-gradient(135deg, #2563EB, #1E40AF)",
+  SC: "linear-gradient(135deg, #DB2777, #9D174D)",
+  FW: "linear-gradient(135deg, #CA8A04, #854D0E)",
+  HOM: "linear-gradient(135deg, #7C3AED, #5B21B6)",
+  MKF: "linear-gradient(135deg, #0D9488, #115E59)",
+  SOC: "linear-gradient(135deg, #DC2626, #991B1B)",
+  HF: "linear-gradient(135deg, #4B5563, #1F2937)",
+  NW: "linear-gradient(135deg, #0284C7, #075985)",
+  AF: "linear-gradient(135deg, #C2410C, #7C2D12)",
+  AT: "linear-gradient(135deg, #16A34A, #166534)",
+  ASN: "linear-gradient(135deg, #4F46E5, #3730A3)"
+};
+
+const WD = ['Fri','Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
+const SLOTS = [
+  ["Morning","Morning (Before 12 PM)"],
+  ["Afternoon","Afternoon (12 – 4:59 PM)"],
+  ["Evening","Evening (5 – 8:59 PM)"],
+  ["Night","Night & Midnight (9 PM+)"]
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const normTitle = t => t.split('/')[0].replace(/\(.*\)/g,'').trim();
+const $ = id => document.getElementById(id);
+
+/* Theme Controller (Default: Light) */
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('iffk26_theme', theme);
+  const isDark = theme === 'dark';
+  $('themeIcon').textContent = isDark ? '☀️' : '🌙';
+  $('themeLabel').textContent = isDark ? 'Light' : 'Dark';
+  $('metaTheme').setAttribute('content', isDark ? '#090A0F' : '#F7F5F0');
+}
+
+applyTheme(localStorage.getItem('iffk26_theme') || 'light');
+
+$('themeToggle').onclick = () => {
+  const curr = document.documentElement.getAttribute('data-theme');
+  applyTheme(curr === 'light' ? 'dark' : 'light');
+};
+
+/* Stylized Cinematic Poster SVG Generator */
+function getPosterArt(title, code) {
+  const grad = SEC_PALETTE[code] || "linear-gradient(135deg, #475569, #1E293B)";
+  const initials = normTitle(title).split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="220" viewBox="0 0 160 220">
+    <defs>
+      <radialGradient id="g" cx="30%" cy="20%" r="85%">
+        <stop offset="0%" stop-color="rgba(255,255,255,0.28)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0.42)"/>
+      </radialGradient>
+    </defs>
+    <rect width="160" height="220" fill="url(#g)"/>
+    <circle cx="132" cy="38" r="56" fill="rgba(255,255,255,0.09)"/>
+    <circle cx="24" cy="186" r="72" fill="rgba(0,0,0,0.22)"/>
+    <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="rgba(255,255,255,0.26)" font-family="sans-serif" font-weight="900" font-size="54" letter-spacing="-2">${esc(initials)}</text>
+    <path d="M16 170 H144" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+  </svg>`;
+  return {
+    bg: grad,
+    uri: "data:image/svg+xml;utf8," + encodeURIComponent(svg)
+  };
+}
+
+function getBookInfo(title) {
+  const clean = normTitle(title).toLowerCase();
+  for (const [k, v] of Object.entries(BOOK_DATA)) {
+    if (clean.includes(k.toLowerCase()) || k.toLowerCase().includes(clean)) return v;
+  }
+  return null;
+}
+
+const F = SCR.trim().split('\n').map((l, idx) => {
+  const [d, v, t, ti, di, c, r, y, s] = l.split('|');
+  const [h, m] = t.split(':').map(Number);
+  const min = h * 60 + m;
+  const sl = h < 12 ? 'Morning' : h < 17 ? 'Afternoon' : h < 21 ? 'Evening' : 'Night';
+  const book = getBookInfo(ti);
+  const art = getPosterArt(ti, s);
+  const searchStr = [ti, di, c, s, KEYS[s] || '', v, book ? book.cast : '', book ? book.lang : ''].join(' ').toLowerCase();
+  return { id: idx, d: +d, v, t, min, ti, di, c, r, y, s, sec: KEYS[s] || s, sl, book, art, h: searchStr };
+});
+
+const dl = n => `${WD[n-1]}, ${10+n} Dec`;
+const tf = x => {
+  let [h, m] = x.t.split(':');
+  h = +h;
+  const next = h >= 24;
+  h %= 24;
+  return `${h % 12 || 12}:${m} ${h >= 12 ? 'PM' : 'AM'}${next ? ' (+1d)' : ''}`;
+};
+
+let FAVS = new Set(JSON.parse(localStorage.getItem('iffk26_favs') || '[]'));
+const saveFavs = () => {
+  localStorage.setItem('iffk26_favs', JSON.stringify([...FAVS]));
+  $('favCount').textContent = FAVS.size;
+};
+
+/* Applied Filter State */
+const S = { q: '', day: 0, venue: '', sec: '', slot: '', sort: 'time', dir: 1, view: 'list', tab: 'all' };
+/* Draft Filter State inside Popup */
+let draftSlot = '';
+
+function toggleFav(title, e) {
+  if (e) e.stopPropagation();
+  const key = normTitle(title);
+  if (FAVS.has(key)) FAVS.delete(key);
+  else FAVS.add(key);
+  saveFavs();
+  render();
+}
+
+function ok(x, ign) {
+  if (S.tab === 'fav' && !FAVS.has(normTitle(x.ti))) return false;
+  if (ign !== 'day' && S.day && x.d !== S.day) return false;
+  if (S.venue && x.v !== S.venue) return false;
+  if (S.sec && x.s !== S.sec) return false;
+  if (S.slot && x.sl !== S.slot) return false;
+  if (S.q && !S.q.toLowerCase().split(/\s+/).every(w => x.h.includes(w))) return false;
+  return true;
+}
+
+const cmp = {
+  time: (a, b) => a.min - b.min || a.d - b.d,
+  day: (a, b) => a.d - b.d || a.min - b.min,
+  venue: (a, b) => a.v.localeCompare(b.v) || a.d - b.d || a.min - b.min,
+  title: (a, b) => a.ti.localeCompare(b.ti)
+};
+
+function cardHTML(x, index) {
+  const isSaved = FAVS.has(normTitle(x.ti));
+  const delay = Math.min(index * 22, 280);
+  return `<div class="film-card" data-i="${x.id}" style="animation-delay:${delay}ms" role="button" tabindex="0">
+    <div class="poster-thumb" style="background:${x.art.bg}">
+      <img src="${x.art.uri}" alt="" loading="lazy">
+      <span class="poster-code">${esc(x.s || 'IFFK')}</span>
+      <span class="poster-year">${esc(x.y)} · ${esc(x.r)}'</span>
+    </div>
+    <div class="card-body">
+      <div>
+        <div class="time-row">
+          <span class="time-pill">${tf(x)}</span>
+          <span class="venue-tag">${dl(x.d)} · ${esc(x.v)}</span>
+        </div>
+        <div class="film-title">${esc(x.ti)}</div>
+      </div>
+      <div class="film-meta">
+        <strong>Dir. ${esc(x.di)}</strong><br>
+        ${esc(x.c)}${x.book ? ` · ${esc(x.book.lang)}` : ''}
+      </div>
+    </div>
+    <button class="fav-mini ${isSaved ? 'saved' : ''}" data-fav="${esc(x.ti)}" title="Save to Watchlist" aria-label="Save">
+      ${isSaved ? '♥' : '♡'}
+    </button>
+  </div>`;
+}
+
+function renderVenuesTab() {
+  $('cnt').textContent = `${VEN.length} Festival Screens & ${Object.keys(KEYS).length} Sections`;
+  $('out').innerHTML = `
+    <div class="section-heading">Festival Venues (Thiruvananthapuram)</div>
+    <div class="film-grid" style="margin-bottom:24px">
+      ${VEN.map((v, i) => `
+        <div class="film-card" style="cursor:pointer;animation-delay:${i*18}ms" onclick="jumpVenue('${esc(v[0])}')">
+          <div class="card-body" style="padding-right:0">
+            <div class="time-row"><span class="time-pill">${esc(v[0])}</span><span class="venue-tag" style="color:var(--gold)">View Shows →</span></div>
+            <div class="film-meta" style="margin-top:6px">${esc(v[1])}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="section-heading">Programme Sections Key</div>
+    <div class="credits-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+      ${Object.entries(KEYS).map(([k, v]) => `
+        <div style="cursor:pointer" onclick="jumpSec('${k}')">
+          <strong style="color:var(--gold)">${k}</strong>
+          <span>${esc(v)}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+window.jumpVenue = v => { S.tab = 'all'; S.venue = v; updateNavUI(); render(); };
+window.jumpSec = s => { S.tab = 'all'; S.sec = s; updateNavUI(); render(); };
+
+function updateFilterBadge() {
+  let count = 0;
+  if (S.venue) count++;
+  if (S.sec) count++;
+  if (S.slot) count++;
+  if (S.sort !== 'time') count++;
+  $('filterCountBadge').textContent = count;
+  $('openFilterBtn').classList.toggle('has-filters', count > 0);
+}
+
+function render() {
+  updateFilterBadge();
+
+  if (S.tab === 'venues') { renderVenuesTab(); return; }
+
+  const list = F.filter(x => ok(x)).sort((a, b) => S.dir * cmp[S.sort](a, b));
+  $('clr').style.display = S.q ? 'grid' : 'none';
+
+  $('days').innerHTML = [0,1,2,3,4,5,6,7,8].map(n => {
+    const c = F.filter(x => ok(x, 'day') && (!n || x.d === n)).length;
+    return `<button class="day-chip" data-day="${n}" aria-pressed="${S.day === n}">
+      <b>${n ? `${10+n} Dec` : 'All Days'}</b>
+      <span>${n ? `Day 0${n} (${c})` : `${c} shows`}</span>
+    </button>`;
+  }).join('');
+
+  /* Active Applied Filters Chips + Clear Button */
+  const tg = [];
+  if (S.tab === 'fav') tg.push('★ Watchlist Only');
+  if (S.q) tg.push(`“${esc(S.q)}”`);
+  if (S.day) tg.push(dl(S.day));
+  if (S.venue) tg.push(`Theatre: ${esc(S.venue)}`);
+  if (S.sec) tg.push(`Section: ${esc(KEYS[S.sec] || S.sec)}`);
+  if (S.slot) tg.push(`Time: ${esc(S.slot)}`);
+  if (S.sort !== 'time') tg.push(`Sorted by: ${esc(S.sort.toUpperCase())}`);
+
+  $('tags').innerHTML = tg.length
+    ? tg.map(t => `<span class="tag-badge">${t}</span>`).join('') + `<button class="reset-btn" id="rst">Clear Filters</button>`
+    : '';
+
+  $('cnt').textContent = `${list.length} screening${list.length === 1 ? '' : 's'} found`;
+
+  if (!list.length) {
+    $('out').innerHTML = `<div class="empty-state">
+      <div style="font-size:2.2rem;margin-bottom:8px">🎞️</div>
+      <strong style="color:var(--text)">No screenings found</strong>
+      <p style="margin:4px 0 0;font-size:0.85rem">Try clearing filters or selecting another festival day.</p>
+    </div>`;
+    return;
+  }
+
+  if (S.view === 'slot') {
+    $('out').innerHTML = SLOTS.map(([k, label]) => {
+      const g = list.filter(x => x.sl === k);
+      return g.length ? `<div class="section-heading">${label} (${g.length})</div><div class="film-grid">${g.map((x,i)=>cardHTML(x,i)).join('')}</div>` : '';
+    }).join('');
+  } else {
+    $('out').innerHTML = `<div class="film-grid">${list.map((x,i)=>cardHTML(x,i)).join('')}</div>`;
+  }
+}
+
+function showDetail(id) {
+  const x = F.find(item => item.id === id);
+  if (!x) return;
+  const others = F.filter(y => normTitle(y.ti) === normTitle(x.ti) && y.id !== x.id).sort(cmp.day);
+  const vInfo = (VEN.find(v => v[0] === x.v) || ['', 'Thiruvananthapuram'])[1];
+  const isSaved = FAVS.has(normTitle(x.ti));
+
+  $('dheroBg').style.background = x.art.bg;
+  $('dsec').textContent = `${x.s} · ${x.sec}`;
+  $('dt').textContent = x.ti;
+  $('dsub').textContent = `Directed by ${x.di} · ${x.c} (${x.y})`;
+
+  $('dbody').innerHTML = `
+    <div style="display:flex;gap:14px;align-items:center;margin-bottom:16px">
+      <img src="${x.art.uri}" alt="" style="width:72px;height:100px;border-radius:14px;background:${x.art.bg};object-fit:cover;flex-shrink:0;box-shadow:0 6px 16px rgba(0,0,0,0.18)">
+      <div style="flex:1">
+        <div style="color:var(--gold);font-weight:800;font-size:0.95rem">${dl(x.d)} (Day 0${x.d}) · ${tf(x)}</div>
+        <div style="font-weight:800;font-size:0.92rem;margin:2px 0">${esc(x.v)}</div>
+        <div style="font-size:0.76rem;color:var(--text-mut)">${esc(vInfo)}</div>
+        <button class="watchlist-pill" style="color:${isSaved ? 'var(--crimson)' : 'var(--gold)'}" onclick="toggleFav('${esc(x.ti)}');showDetail(${x.id})">
+          ${isSaved ? '♥ Saved in Watchlist' : '♡ Add to Watchlist'}
+        </button>
+      </div>
+    </div>
+
+    <div class="info-pills">
+      <div class="info-pill"><span>Duration</span><b>${x.r} mins</b></div>
+      <div class="info-pill"><span>Country</span><b>${esc(x.c)}</b></div>
+      <div class="info-pill"><span>Language</span><b>${esc(x.book ? x.book.lang : 'Original w/ EN Sub')}</b></div>
+      <div class="info-pill"><span>Reservation</span><b>70% Online (8 AM prev day)</b></div>
+    </div>
+
+    ${x.book ? `
+      <div class="detail-block">
+        <h4>Festival Book Synopsis</h4>
+        <p class="synopsis-en">${esc(x.book.en)}</p>
+        <p class="synopsis-ml">${esc(x.book.ml)}</p>
+      </div>
+      <div class="detail-block">
+        <h4>Cast & Credits</h4>
+        <div class="credits-grid">
+          <div style="grid-column:1/-1"><span>Cast</span><strong>${esc(x.book.cast)}</strong></div>
+          <div style="grid-column:1/-1"><span>Crew</span><strong>${esc(x.book.crew)}</strong></div>
+        </div>
+      </div>
+    ` : `
+      <div class="detail-block">
+        <h4>Screening Info</h4>
+        <p class="synopsis-en">Official selection under <b>${esc(x.sec)}</b> at the 31st International Film Festival of Keralam. Screened with English subtitles.</p>
+      </div>
+    `}
+
+    <div class="detail-block">
+      <h4>Other Screening Days & Venues (${others.length})</h4>
+      ${others.length
+        ? others.map(y => `
+          <button class="other-show-btn" data-i="${y.id}">
+            <div>
+              <strong style="color:var(--gold)">${dl(y.d)} (Day 0${y.d})</strong> · ${tf(y)}
+              <div style="font-size:0.75rem;color:var(--text-mut)">${esc(y.v)}</div>
+            </div>
+            <span style="font-weight:700;color:var(--gold)">View →</span>
+          </button>
+        `).join('')
+        : `<p style="font-size:0.82rem;color:var(--text-mut)">No other screenings scheduled for this film.</p>`
+      }
+    </div>
+  `;
+
+  if (!$('dlg').open) $('dlg').showModal();
+}
+
+function updateNavUI() {
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === S.tab);
+  });
+}
+
+/* Init Modal Dropdowns */
+$('mVen').innerHTML = '<option value="">All Theatres (21)</option>' + VEN.map(v => `<option value="${esc(v[0])}">${esc(v[0])} (${esc(v[1].split('–')[0].trim())})</option>`).join('');
+$('mSec').innerHTML = '<option value="">All Programme Sections</option>' + Object.entries(KEYS).map(([k, v]) => `<option value="${k}">${k} – ${esc(v)}</option>`).join('');
+
+/* Filter Popup Controls */
+function syncModalSlotUI() {
+  document.querySelectorAll('[data-mslot]').forEach(btn => {
+    btn.setAttribute('aria-pressed', btn.dataset.mslot === draftSlot);
+  });
+}
+
+$('openFilterBtn').onclick = () => {
+  $('mVen').value = S.venue;
+  $('mSec').value = S.sec;
+  $('mSort').value = S.sort;
+  draftSlot = S.slot;
+  syncModalSlotUI();
+  $('filterDlg').showModal();
+};
+
+$('closeFilterBtn').onclick = () => $('filterDlg').close();
+
+document.querySelectorAll('[data-mslot]').forEach(btn => {
+  btn.onclick = () => {
+    draftSlot = btn.dataset.mslot;
+    syncModalSlotUI();
+  };
+});
+
+$('clearPopupFiltersBtn').onclick = () => {
+  $('mVen').value = '';
+  $('mSec').value = '';
+  $('mSort').value = 'time';
+  draftSlot = '';
+  syncModalSlotUI();
+};
+
+$('applyFiltersBtn').onclick = () => {
+  S.venue = $('mVen').value;
+  S.sec = $('mSec').value;
+  S.sort = $('mSort').value;
+  S.slot = draftSlot;
+  if (S.tab === 'venues') { S.tab = 'all'; updateNavUI(); }
+  $('filterDlg').close();
+  render();
+};
+
+/* Main Search & Header Event Listeners */
+$('q').oninput = e => { S.q = e.target.value.trim(); render(); };
+$('clr').onclick = () => { S.q = ''; $('q').value = ''; render(); $('q').focus(); };
+$('days').onclick = e => { const b = e.target.closest('[data-day]'); if (b) { S.day = +b.dataset.day; render(); } };
+$('sortDirBtn').onclick = () => { S.dir *= -1; render(); };
+$('viewToggle').onclick = () => {
+  S.view = S.view === 'list' ? 'slot' : 'list';
+  $('viewToggle').textContent = S.view === 'list' ? 'Group by Time' : 'Flat List';
+  render();
+};
+$('guideBtn').onclick = () => { S.tab = 'venues'; updateNavUI(); render(); };
+
+document.querySelectorAll('.nav-item').forEach(btn => {
+  btn.onclick = () => {
+    S.tab = btn.dataset.tab;
+    updateNavUI();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+});
+
+document.addEventListener('click', e => {
+  if (e.target.id === 'rst') {
+    Object.assign(S, { q: '', day: 0, venue: '', sec: '', slot: '', sort: 'time', tab: 'all' });
+    $('q').value = '';
+    updateNavUI(); render(); return;
+  }
+  const favBtn = e.target.closest('[data-fav]');
+  if (favBtn) { toggleFav(favBtn.dataset.fav, e); return; }
+  const card = e.target.closest('[data-i]');
+  if (card) { showDetail(+card.dataset.i); return; }
+  if (e.target.closest('[data-close]') || e.target.id === 'dlg') {
+    $('dlg').close();
+  }
+  if (e.target.id === 'filterDlg') {
+    $('filterDlg').close();
+  }
+});
+
+saveFavs();
+render();
+</script>
+</body>
+</html>
